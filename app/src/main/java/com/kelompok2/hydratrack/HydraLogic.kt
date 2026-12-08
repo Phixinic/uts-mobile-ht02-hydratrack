@@ -65,3 +65,109 @@ fun hitungRataRata(daftar: List<CatatanMinum>): Int {
 fun hitungSisa(total: Int, target: Int): Int {
     return (target - total).coerceAtLeast(0)
 }
+
+// ===== UAS: VALIDASI FORM DAN RINGKASAN DARI DATABASE =====
+
+const val TARGET_DEFAULT = 2000
+const val MAKS_CATATAN = 100
+
+// Tanggal disimpan sebagai teks "TTTT-BB-HH" agar urutannya benar saat di-ORDER BY
+fun validasiTanggal(input: String): String? {
+    if (input.isBlank()) return "Tanggal wajib diisi"
+    val formatTanggal = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+    if (!formatTanggal.matches(input.trim())) return "Format tanggal harus TTTT-BB-HH, contoh 2026-12-08"
+    val parser = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).apply { isLenient = false }
+    return try {
+        parser.parse(input.trim())
+        null
+    } catch (e: java.text.ParseException) {
+        "Tanggal tidak ada di kalender"
+    }
+}
+
+fun validasiCatatan(input: String): String? {
+    return if (input.length > MAKS_CATATAN) "Catatan maksimal $MAKS_CATATAN karakter" else null
+}
+
+// Isi formulir tambah/ubah. Semua berupa teks karena berasal dari TextField.
+data class FormCatatan(
+    val tanggal: String = "",
+    val waktu: String = "",
+    val jumlah: String = "",
+    val jenis: String = "",
+    val target: String = TARGET_DEFAULT.toString(),
+    val catatan: String = ""
+)
+
+// Pesan error per kolom. null = kolom itu valid.
+data class ErrorForm(
+    val tanggal: String? = null,
+    val waktu: String? = null,
+    val jumlah: String? = null,
+    val jenis: String? = null,
+    val target: String? = null,
+    val catatan: String? = null
+) {
+    val adaError: Boolean
+        get() = listOf(tanggal, waktu, jumlah, jenis, target, catatan).any { it != null }
+}
+
+// Memakai ulang fungsi validasi UTS, ditambah tanggal dan catatan
+fun validasiForm(form: FormCatatan): ErrorForm = ErrorForm(
+    tanggal = validasiTanggal(form.tanggal),
+    waktu = validasiWaktu(form.waktu),
+    jumlah = validasiJumlah(form.jumlah),
+    jenis = validasiJenis(form.jenis),
+    target = validasiTarget(form.target),
+    catatan = validasiCatatan(form.catatan)
+)
+
+// Ringkasan untuk layar Dashboard
+data class RingkasanDashboard(
+    val jumlahCatatan: Int = 0,          // jumlah aktivitas minum (semua data)
+    val totalCairanMl: Int = 0,          // total cairan tercatat (semua data)
+    val jenisTerbanyak: String = "-",    // jenis minuman paling sering dicatat
+    val totalHariIniMl: Int = 0,
+    val aktivitasHariIni: Int = 0,
+    val targetHariIniMl: Int = TARGET_DEFAULT,
+    val persenTarget: Int = 0,           // persentase target pribadi hari ini
+    val sisaHariIniMl: Int = TARGET_DEFAULT,
+    val pesan: String = pesanProgres(0)
+)
+
+fun jenisTerbanyak(daftar: List<com.kelompok2.hydratrack.data.HydrationRecordEntity>): String {
+    if (daftar.isEmpty()) return "-"
+    return daftar.groupingBy { it.jenisMinuman }
+        .eachCount()
+        .maxBy { it.value }
+        .key
+}
+
+/**
+ * Menghitung seluruh ringkasan dari isi database.
+ * Target hari ini = target pada catatan TERAKHIR hari ini,
+ * karena target disimpan per catatan sesuai Entity HT-02.
+ */
+fun buatRingkasan(
+    daftar: List<com.kelompok2.hydratrack.data.HydrationRecordEntity>,
+    hariIni: String
+): RingkasanDashboard {
+    val catatanHariIni = daftar.filter { it.tanggal == hariIni }
+    val totalHariIni = catatanHariIni.sumOf { it.jumlahMl }
+    val target = catatanHariIni
+        .maxWithOrNull(compareBy({ it.waktu }, { it.id }))
+        ?.targetPribadi ?: TARGET_DEFAULT
+    val persen = hitungProgres(totalHariIni, target)
+
+    return RingkasanDashboard(
+        jumlahCatatan = daftar.size,
+        totalCairanMl = daftar.sumOf { it.jumlahMl },
+        jenisTerbanyak = jenisTerbanyak(daftar),
+        totalHariIniMl = totalHariIni,
+        aktivitasHariIni = catatanHariIni.size,
+        targetHariIniMl = target,
+        persenTarget = persen,
+        sisaHariIniMl = hitungSisa(totalHariIni, target),
+        pesan = pesanProgres(persen)
+    )
+}
