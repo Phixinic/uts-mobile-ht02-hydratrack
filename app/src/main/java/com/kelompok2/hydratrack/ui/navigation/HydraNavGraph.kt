@@ -18,11 +18,13 @@ import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
 import kotlinx.coroutines.flow.collect
 
 @Composable
-fun HydraNavGraph() {
+fun HydraNavGraph(
+    darkTheme: Boolean,
+    onThemeChange: (Boolean) -> Unit
+) {
 
     val navController = rememberNavController()
 
-    // One shared ViewModel
     val vm: HydrationViewModel = viewModel()
 
     val snackbar = remember {
@@ -42,7 +44,6 @@ fun HydraNavGraph() {
         "profile"
     )
 
-    // Navigation between main tabs
     fun navigateToTab(route: String) {
 
         if (currentRoute != route) {
@@ -59,11 +60,8 @@ fun HydraNavGraph() {
         }
     }
 
-    // Messages from ViewModel
     LaunchedEffect(vm) {
-
         vm.pesan.collect { message ->
-
             snackbar.showSnackbar(message)
         }
     }
@@ -146,12 +144,14 @@ fun HydraNavGraph() {
                 )
             }
 
-            // RECORDS / HISTORY
+            // RIWAYAT
             composable("riwayat") {
 
                 HistoryScreen(
+                    vm = vm,
+
                     onNavigateBack = {
-                        navController.popBackStack()
+                        navigateToTab("dashboard")
                     },
 
                     onNavigateToForm = {
@@ -172,11 +172,13 @@ fun HydraNavGraph() {
             composable("profile") {
 
                 ProfileScreen(
-                    vm = vm
+                    vm = vm,
+                    darkTheme = darkTheme,
+                    onThemeChange = onThemeChange
                 )
             }
 
-            // ADD AND EDIT FORM
+            // FORM TAMBAH DAN UBAH
             composable(
                 route = "form?recordId={recordId}",
 
@@ -195,6 +197,8 @@ fun HydraNavGraph() {
                     ) ?: 0
 
                 FormScreen(
+                    vm = vm,
+
                     recordId = recordId,
 
                     onNavigateBack = {
@@ -203,7 +207,7 @@ fun HydraNavGraph() {
                 )
             }
 
-            // RECORD DETAIL
+            // DETAIL CATATAN
             composable(
                 route = "detail/{id}",
 
@@ -219,6 +223,8 @@ fun HydraNavGraph() {
                     entry.arguments?.getInt("id") ?: 0
 
                 DetailScreen(
+                    vm = vm,
+
                     recordId = recordId,
 
                     onNavigateBack = {
