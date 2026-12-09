@@ -1,52 +1,340 @@
 
 package com.kelompok2.hydratrack.ui.screens
 
+import android.app.DatePickerDialog
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kelompok2.hydratrack.daftarJenisMinuman
+import com.kelompok2.hydratrack.data.HydrationRecordEntity
+import com.kelompok2.hydratrack.ui.theme.*
+import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
+import java.util.Calendar
+import java.util.Locale
 
 @Composable
 fun HistoryScreen(
+    vm: HydrationViewModel,
     onNavigateBack: () -> Unit,
     onNavigateToForm: () -> Unit,
     onNavigateToDetail: (Int) -> Unit
 ) {
-    Column(
+    val daftar by vm.riwayat.collectAsStateWithLifecycle()
+    val filter by vm.filter.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
+
+    var expanded by remember {
+        mutableStateOf(false)
+    }
+
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = "Riwayat Konsumsi",
-            style = MaterialTheme.typography.headlineMedium
-        )
 
-        Text(
-            text = "Daftar catatan konsumsi minuman."
-        )
+        item {
+            Text(
+                text = "Records",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.SemiBold
+            )
 
-        Button(
-            onClick = onNavigateToForm,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Tambah Catatan")
+            Text(
+                text = "Riwayat konsumsi minumanmu",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
-        // Temporary button for navigation testing.
-        OutlinedButton(
-            onClick = { onNavigateToDetail(1) },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Uji Navigasi Detail")
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    GradientStart,
+                                    GradientMiddle,
+                                    GradientEnd
+                                )
+                            )
+                        )
+                        .padding(24.dp)
+                ) {
+                    Text(
+                        text = "Total konsumsi terfilter",
+                        color = Color.White
+                    )
+
+                    Text(
+                        text = "${daftar.sumOf { it.jumlahMl }} mL",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    Text(
+                        text = "${daftar.size} catatan minum",
+                        color = Color.White
+                    )
+                }
+            }
         }
 
-        TextButton(
-            onClick = onNavigateBack
+        item {
+            Card(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+
+                    Text(
+                        text = "Filter Catatan",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    OutlinedButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = {
+                            val calendar = Calendar.getInstance()
+
+                            DatePickerDialog(
+                                context,
+                                { _, year, month, day ->
+
+                                    val tanggal = String.format(
+                                        Locale.US,
+                                        "%04d-%02d-%02d",
+                                        year,
+                                        month + 1,
+                                        day
+                                    )
+
+                                    vm.aturFilterTanggal(tanggal)
+                                },
+                                calendar.get(Calendar.YEAR),
+                                calendar.get(Calendar.MONTH),
+                                calendar.get(Calendar.DAY_OF_MONTH)
+                            ).show()
+                        }
+                    ) {
+                        Text(
+                            filter.tanggal ?: "Pilih tanggal"
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        OutlinedButton(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { expanded = true }
+                        ) {
+                            Text(
+                                filter.jenis ?: "Semua jenis minuman"
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = expanded,
+                            onDismissRequest = {
+                                expanded = false
+                            }
+                        ) {
+
+                            DropdownMenuItem(
+                                text = {
+                                    Text("Semua jenis minuman")
+                                },
+                                onClick = {
+                                    vm.aturFilterJenis(null)
+                                    expanded = false
+                                }
+                            )
+
+                            daftarJenisMinuman.forEach { jenis ->
+
+                                DropdownMenuItem(
+                                    text = { Text(jenis) },
+                                    onClick = {
+                                        vm.aturFilterJenis(jenis)
+                                        expanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    TextButton(
+                        onClick = {
+                            vm.hapusFilter()
+                        }
+                    ) {
+                        Text("Reset semua filter")
+                    }
+                }
+            }
+        }
+
+        item {
+            Text(
+                text = "Daftar Catatan",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+
+        if (daftar.isEmpty()) {
+
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor =
+                            MaterialTheme.colorScheme.surface
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(28.dp),
+                        horizontalAlignment =
+                            Alignment.CenterHorizontally,
+                        verticalArrangement =
+                            Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text("Belum ada catatan")
+
+                        Text(
+                            text = "Tambahkan catatan atau ubah filter.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+
+                        Button(
+                            onClick = onNavigateToForm
+                        ) {
+                            Text("Tambah Catatan")
+                        }
+                    }
+                }
+            }
+
+        } else {
+
+            items(
+                items = daftar,
+                key = { it.id }
+            ) { record ->
+
+                HistoryRecordCard(
+                    record = record,
+                    onClick = {
+                        onNavigateToDetail(record.id)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryRecordCard(
+    record: HydrationRecordEntity,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text("Kembali")
+
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .background(
+                        IconBackground,
+                        RoundedCornerShape(16.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = when (record.jenisMinuman.lowercase()) {
+                        "teh" -> "🍵"
+                        "susu" -> "🥛"
+                        "jus" -> "🧃"
+                        else -> "💧"
+                    }
+                )
+            }
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = record.jenisMinuman,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                Text(
+                    text = "${record.tanggal} • ${record.waktu}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                if (record.catatan.isNotBlank()) {
+                    Text(
+                        text = record.catatan,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1
+                    )
+                }
+            }
+
+            Text(
+                text = "${record.jumlahMl} mL",
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }
