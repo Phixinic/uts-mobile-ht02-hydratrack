@@ -1,17 +1,19 @@
-
 package com.kelompok2.hydratrack.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,418 +44,82 @@ fun HydraBottomBar(
     onRecordsClick: () -> Unit,
     onProfileClick: () -> Unit
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-            .height(100.dp)
-    ) {
-
-        // Custom navy navigation background
-        Canvas(
-            modifier = Modifier.matchParentSize()
-        ) {
-            val w = size.width
-            val h = size.height
-
-            val top = 26.dp.toPx()
-            val radius = 30.dp.toPx()
-            val center = w / 2f
-            val notch = 42.dp.toPx()
-
-            val navigationPath = Path().apply {
-
-                moveTo(radius, top)
-
-                lineTo(center - notch, top)
-
-                cubicTo(
-                    center - 28.dp.toPx(), top,
-                    center - 28.dp.toPx(), top + 19.dp.toPx(),
-                    center, top + 19.dp.toPx()
-                )
-
-                cubicTo(
-                    center + 28.dp.toPx(), top + 19.dp.toPx(),
-                    center + 28.dp.toPx(), top,
-                    center + notch, top
-                )
-
-                lineTo(w - radius, top)
-
-                cubicTo(
-                    w, top,
-                    w, top + radius,
-                    w, top + radius
-                )
-
-                lineTo(w, h - radius)
-
-                cubicTo(
-                    w, h,
-                    w - radius, h,
-                    w - radius, h
-                )
-
-                lineTo(radius, h)
-
-                cubicTo(
-                    0f, h,
-                    0f, h - radius,
-                    0f, h - radius
-                )
-
-                lineTo(0f, top + radius)
-
-                cubicTo(
-                    0f, top,
-                    radius, top,
-                    radius, top
-                )
-
-                close()
-            }
-
-            drawPath(
-                path = navigationPath,
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF194478),
-                        NavigationBackground,
-                        Color(0xFF102550)
-                    ),
-                    startY = top,
-                    endY = h
-                )
-            )
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 5.dp).height(88.dp)) {
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(64.dp).shadow(6.dp, RoundedCornerShape(27.dp)).clip(RoundedCornerShape(27.dp)).background(Brush.verticalGradient(listOf(Color(0xFF194478), NavigationBackground))))
+        Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(64.dp).padding(horizontal = 4.dp).selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
+            NavigationItem("Home", "home", currentRoute == "dashboard", onHomeClick, Modifier.weight(1f))
+            NavigationItem("Analytics", "analytics", currentRoute == "analytics", onAnalyticsClick, Modifier.weight(1f))
+            Spacer(Modifier.width(60.dp))
+            NavigationItem("Records", "records", currentRoute == "riwayat", onRecordsClick, Modifier.weight(1f))
+            NavigationItem("Profile", "profile", currentRoute == "profile", onProfileClick, Modifier.weight(1f))
         }
-
-        // Navigation menu items
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(70.dp)
-                .padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            HydraNavigationItem(
-                label = "Home",
-                icon = "home",
-                selected = currentRoute == "dashboard",
-                onClick = onHomeClick,
-                modifier = Modifier.weight(1f)
-            )
-
-            HydraNavigationItem(
-                label = "Analytics",
-                icon = "analytics",
-                selected = currentRoute == "analytics",
-                onClick = onAnalyticsClick,
-                modifier = Modifier.weight(1f)
-            )
-
-            Spacer(
-                modifier = Modifier.width(66.dp)
-            )
-
-            HydraNavigationItem(
-                label = "Records",
-                icon = "records",
-                selected = currentRoute == "riwayat",
-                onClick = onRecordsClick,
-                modifier = Modifier.weight(1f)
-            )
-
-            HydraNavigationItem(
-                label = "Profile",
-                icon = "profile",
-                selected = currentRoute == "profile",
-                onClick = onProfileClick,
-                modifier = Modifier.weight(1f)
-            )
-        }
-
-        // Floating water-drop button
         Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .size(64.dp)
-                .shadow(
-                    elevation = 10.dp,
-                    shape = CircleShape
-                )
-                .clip(CircleShape)
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            CyanBlue,
-                            SkyBlue,
-                            PrimaryBlue
-                        )
-                    )
-                )
-                .border(
-                    width = 2.5.dp,
-                    color = Color.White,
-                    shape = CircleShape
-                )
-                .semantics {
-                    contentDescription = "Tambah catatan minum"
-                }
-                .clickable(
-                    role = Role.Button,
-                    onClick = onAddClick
-                ),
+            Modifier.align(Alignment.TopCenter).size(60.dp).shadow(7.dp, CircleShape).clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Color(0xFF3052D4), Color(0xFF0877A5))))
+                .border(2.dp, Color.White, CircleShape)
+                .semantics { contentDescription = "Tambah catatan minum" }
+                .clickable(role = Role.Button, onClick = onAddClick),
             contentAlignment = Alignment.Center
         ) {
-            HydraWaterDropIcon(
-                modifier = Modifier.size(34.dp),
-                color = Color.White
-            )
+            NavigationGlyph("drop", Color.White, Modifier.size(31.dp))
         }
     }
 }
 
 @Composable
-private fun HydraNavigationItem(
-    label: String,
-    icon: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val iconColor = if (selected) {
-        SkyBlue
-    } else {
-        NavigationInactive
-    }
-
-    Column(
-        modifier = modifier
-            .fillMaxHeight()
-            .clip(RoundedCornerShape(16.dp))
-            .selectable(
-                selected = selected,
-                role = Role.Tab,
-                onClick = onClick
-            ),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-
-        HydraNavigationIcon(
-            icon = icon,
-            color = iconColor,
-            modifier = Modifier.size(23.dp)
-        )
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Text(
-            text = label,
-            fontSize = 10.sp,
-            maxLines = 1,
-            fontWeight = if (selected) {
-                FontWeight.SemiBold
-            } else {
-                FontWeight.Normal
-            },
-            color = if (selected) {
-                NavigationActive
-            } else {
-                NavigationInactive
-            }
-        )
-
-        Spacer(modifier = Modifier.height(5.dp))
-
-        Box(
-            modifier = Modifier
-                .width(20.dp)
-                .height(3.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(
-                    if (selected) {
-                        NavigationHighlight
-                    } else {
-                        Color.Transparent
-                    }
-                )
-        )
+private fun NavigationItem(label: String, glyph: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val tint by animateColorAsState(if (selected) Color(0xFF83E3FF) else NavigationInactive, label = "navIconColor")
+    Column(modifier.fillMaxHeight().clip(RoundedCornerShape(15.dp)).selectable(selected, role = Role.Tab, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        NavigationGlyph(glyph, tint, Modifier.size(21.dp))
+        Spacer(Modifier.height(3.dp))
+        Text(label, color = if (selected) NavigationActive else NavigationInactive, fontSize = 9.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.width(18.dp).height(3.dp).clip(CircleShape).background(if (selected) Color(0xFF83E3FF) else Color.Transparent))
     }
 }
 
 @Composable
-private fun HydraWaterDropIcon(
-    modifier: Modifier = Modifier,
-    color: Color
-) {
-    Canvas(modifier = modifier) {
-
-        val w = size.width
-        val h = size.height
-
-        val drop = Path().apply {
-
-            moveTo(w * 0.5f, h * 0.08f)
-
-            cubicTo(
-                w * 0.40f, h * 0.25f,
-                w * 0.14f, h * 0.47f,
-                w * 0.14f, h * 0.65f
-            )
-
-            cubicTo(
-                w * 0.14f, h * 1.01f,
-                w * 0.86f, h * 1.01f,
-                w * 0.86f, h * 0.65f
-            )
-
-            cubicTo(
-                w * 0.86f, h * 0.47f,
-                w * 0.60f, h * 0.25f,
-                w * 0.5f, h * 0.08f
-            )
-
-            close()
-        }
-
-        drawPath(
-            path = drop,
-            color = color,
-            style = Stroke(
-                width = 2.5.dp.toPx(),
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
-        )
-    }
-}
-
-@Composable
-private fun HydraNavigationIcon(
-    icon: String,
-    color: Color,
-    modifier: Modifier = Modifier
-) {
-    Canvas(modifier = modifier) {
-
-        val w = size.width
-        val h = size.height
-        val strokeWidth = 1.8.dp.toPx()
-
-        val path = Path()
-
-        when (icon) {
-
-            "home" -> {
-                path.apply {
-                    moveTo(w * 0.10f, h * 0.45f)
-                    lineTo(w * 0.5f, h * 0.10f)
-                    lineTo(w * 0.90f, h * 0.45f)
-                    lineTo(w * 0.90f, h * 0.88f)
-                    lineTo(w * 0.62f, h * 0.88f)
-                    lineTo(w * 0.62f, h * 0.62f)
-                    lineTo(w * 0.38f, h * 0.62f)
-                    lineTo(w * 0.38f, h * 0.88f)
-                    lineTo(w * 0.10f, h * 0.88f)
-                    close()
+private fun NavigationGlyph(glyph: String, tint: Color, modifier: Modifier) {
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val stroke = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val path = Path().apply {
+            when (glyph) {
+                "home" -> {
+                    moveTo(w*.10f,h*.43f); lineTo(w*.50f,h*.10f); lineTo(w*.90f,h*.43f)
+                    lineTo(w*.90f,h*.88f); lineTo(w*.62f,h*.88f); lineTo(w*.62f,h*.61f); lineTo(w*.38f,h*.61f); lineTo(w*.38f,h*.88f); lineTo(w*.10f,h*.88f); close()
                 }
-            }
-
-            "analytics" -> {
-                path.apply {
-                    moveTo(w * 0.20f, h * 0.88f)
-                    lineTo(w * 0.20f, h * 0.58f)
-
-                    moveTo(w * 0.50f, h * 0.88f)
-                    lineTo(w * 0.50f, h * 0.34f)
-
-                    moveTo(w * 0.80f, h * 0.88f)
-                    lineTo(w * 0.80f, h * 0.10f)
+                "analytics" -> {
+                    moveTo(w*.18f,h*.87f); lineTo(w*.18f,h*.58f)
+                    moveTo(w*.50f,h*.87f); lineTo(w*.50f,h*.35f)
+                    moveTo(w*.82f,h*.87f); lineTo(w*.82f,h*.12f)
                 }
-            }
-
-            "records" -> {
-                path.apply {
-                    moveTo(w * 0.50f, h * 0.10f)
-                    lineTo(w * 0.92f, h * 0.35f)
-                    lineTo(w * 0.50f, h * 0.60f)
-                    lineTo(w * 0.08f, h * 0.35f)
-                    close()
-
-                    moveTo(w * 0.08f, h * 0.58f)
-                    lineTo(w * 0.50f, h * 0.83f)
-                    lineTo(w * 0.92f, h * 0.58f)
+                "records" -> {
+                    moveTo(w*.50f,h*.10f); lineTo(w*.92f,h*.35f); lineTo(w*.50f,h*.60f); lineTo(w*.08f,h*.35f); close()
+                    moveTo(w*.08f,h*.58f); lineTo(w*.50f,h*.84f); lineTo(w*.92f,h*.58f)
                 }
-            }
-
-            "profile" -> {
-
-                drawCircle(
-                    color = color,
-                    radius = w * 0.19f,
-                    center = Offset(
-                        w * 0.50f,
-                        h * 0.28f
-                    ),
-                    style = Stroke(strokeWidth)
-                )
-
-                path.apply {
-                    moveTo(w * 0.12f, h * 0.90f)
-
-                    cubicTo(
-                        w * 0.12f, h * 0.45f,
-                        w * 0.88f, h * 0.45f,
-                        w * 0.88f, h * 0.90f
-                    )
+                "profile" -> {
+                    moveTo(w*.12f,h*.90f); cubicTo(w*.12f,h*.45f,w*.88f,h*.45f,w*.88f,h*.90f)
+                }
+                "drop" -> {
+                    moveTo(w*.50f,h*.06f); cubicTo(w*.37f,h*.29f,w*.14f,h*.48f,w*.14f,h*.65f)
+                    cubicTo(w*.14f,h*1.03f,w*.86f,h*1.03f,w*.86f,h*.65f)
+                    cubicTo(w*.86f,h*.48f,w*.63f,h*.29f,w*.50f,h*.06f); close()
+                    moveTo(w*.39f,h*.66f); lineTo(w*.61f,h*.66f); moveTo(w*.50f,h*.55f); lineTo(w*.50f,h*.77f)
                 }
             }
         }
-
-        drawPath(
-            path = path,
-            color = color,
-            style = Stroke(
-                width = strokeWidth,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
-        )
+        if (glyph == "profile") drawCircle(tint, w*.18f, Offset(w*.50f,h*.26f), style = stroke)
+        drawPath(path, tint, style = stroke)
     }
 }
 
-@Preview(
-    showBackground = true,
-    widthDp = 390,
-    heightDp = 150
-)
+@Preview(showBackground = true, widthDp = 390, heightDp = 120)
 @Composable
 private fun HydraBottomBarPreview() {
-
-    HydraTrackTheme(
-        darkTheme = false
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    MaterialTheme.colorScheme.background
-                ),
-            contentAlignment = Alignment.BottomCenter
-        ) {
-            HydraBottomBar(
-                currentRoute = "dashboard",
-                onHomeClick = {},
-                onAnalyticsClick = {},
-                onAddClick = {},
-                onRecordsClick = {},
-                onProfileClick = {}
-            )
+    HydraTrackTheme(darkTheme = false) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.BottomCenter) {
+            HydraBottomBar("dashboard", {}, {}, {}, {}, {})
         }
     }
 }
