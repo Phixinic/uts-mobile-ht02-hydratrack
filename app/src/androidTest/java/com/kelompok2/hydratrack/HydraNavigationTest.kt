@@ -1,0 +1,102 @@
+
+package com.kelompok2.hydratrack
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class HydraNavigationTest {
+
+    @get:Rule
+    val composeTestRule =
+        createAndroidComposeRule<MainActivity>()
+
+    // TC UI-01: Dashboard berhasil dibuka
+    @Test
+    fun dashboardBerhasilDibuka() {
+
+        composeTestRule
+            .onNodeWithText("Pantau hidrasi harianmu")
+            .assertIsDisplayed()
+    }
+
+    // TC UI-02: Navigasi menuju Records
+    @Test
+    fun navigasiKeRecords() {
+
+        composeTestRule
+            .onNodeWithText("Records")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Riwayat konsumsi minumanmu")
+            .assertIsDisplayed()
+    }
+
+    // TC UI-03: Navigasi menuju Analytics
+    @Test
+    fun navigasiKeAnalytics() {
+
+        composeTestRule
+            .onNodeWithText("Analytics")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Statistik konsumsi minumanmu")
+            .assertIsDisplayed()
+    }
+
+    // TC UI-04: Navigasi menuju Profile
+    @Test
+    fun navigasiKeProfile() {
+
+        composeTestRule
+            .onNodeWithText("Profile")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Pengaturan aplikasi HydraTrack")
+            .assertIsDisplayed()
+    }
+
+    // TC UI-05: Tombol tambah membuka form
+    @Test
+    fun tombolTambahMembukaForm() {
+
+        composeTestRule
+            .onNodeWithContentDescription(
+                "Tambah catatan minum"
+            )
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Tambah Catatan")
+            .assertIsDisplayed()
+    }
+
+    // TC UI-06: Kembali dari form
+    @Test
+    fun kembaliDariFormKeDashboard() {
+
+        composeTestRule
+            .onNodeWithContentDescription(
+                "Tambah catatan minum"
+            )
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("‹ Kembali")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Pantau hidrasi harianmu")
+            .assertIsDisplayed()
+    }
+}
