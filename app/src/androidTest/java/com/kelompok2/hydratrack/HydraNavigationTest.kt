@@ -2,21 +2,52 @@
 package com.kelompok2.hydratrack
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertEquals
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class HydraNavigationTest {
 
     @get:Rule
-    val composeTestRule =
-        createAndroidComposeRule<MainActivity>()
+    val composeTestRule = createEmptyComposeRule()
+
+    private lateinit var scenario: ActivityScenario<MainActivity>
+
+    // Menjalankan Activity setelah test rule aktif
+    @Before
+    fun setUp() {
+
+        scenario = ActivityScenario.launch(
+            MainActivity::class.java
+        )
+
+        assertEquals(
+            "MainActivity belum berada dalam kondisi aktif",
+            Lifecycle.State.RESUMED,
+            scenario.state
+        )
+
+        composeTestRule.waitForIdle()
+    }
+
+    // Menutup Activity setelah setiap pengujian
+    @After
+    fun tearDown() {
+        if (::scenario.isInitialized) {
+            scenario.close()
+        }
+    }
 
     // TC UI-01: Dashboard berhasil dibuka
     @Test
@@ -81,7 +112,7 @@ class HydraNavigationTest {
             .assertIsDisplayed()
     }
 
-    // TC UI-06: Kembali dari form
+    // TC UI-06: Kembali dari form ke Dashboard
     @Test
     fun kembaliDariFormKeDashboard() {
 
