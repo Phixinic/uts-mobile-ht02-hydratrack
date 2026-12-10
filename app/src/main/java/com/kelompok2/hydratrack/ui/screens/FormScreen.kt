@@ -3,6 +3,7 @@ package com.kelompok2.hydratrack.ui.screens
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -112,6 +113,71 @@ private fun HydrationFormContent(
         mutableStateOf(false)
     }
 
+    // Heka: cegah perubahan hilang tanpa sengaja dan cegah simpan ganda
+    var menyimpan by remember(recordId) {
+        mutableStateOf(false)
+    }
+
+    var tampilDialogBatal by remember {
+        mutableStateOf(false)
+    }
+
+    val adaPerubahan = form != initialForm
+
+    val mintaKeluar: () -> Unit = {
+        if (adaPerubahan && !menyimpan) {
+            tampilDialogBatal = true
+        } else {
+            onNavigateBack()
+        }
+    }
+
+    BackHandler(enabled = adaPerubahan && !menyimpan) {
+        tampilDialogBatal = true
+    }
+
+    if (tampilDialogBatal) {
+        AlertDialog(
+            onDismissRequest = {
+                tampilDialogBatal = false
+            },
+            title = {
+                Text("Buang perubahan?")
+            },
+            text = {
+                Text(
+                    if (isEdit) {
+                        "Perubahan pada catatan ini belum disimpan dan akan hilang."
+                    } else {
+                        "Data yang sudah kamu isi belum disimpan dan akan hilang."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        tampilDialogBatal = false
+                        onNavigateBack()
+                    }
+                ) {
+                    Text(
+                        text = "Buang",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilDialogBatal = false
+                    }
+                ) {
+                    Text("Lanjut mengisi")
+                }
+            }
+        )
+    }
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -122,7 +188,7 @@ private fun HydrationFormContent(
 
         item {
             TextButton(
-                onClick = onNavigateBack
+                onClick = mintaKeluar
             ) {
                 Text("‹ Kembali")
             }
@@ -398,13 +464,16 @@ private fun HydrationFormContent(
                     .fillMaxWidth()
                     .height(56.dp),
                 shape = RoundedCornerShape(18.dp),
+                enabled = !menyimpan,
                 onClick = {
-                    error = vm.simpan(
+                    val hasil = vm.simpan(
                         id = recordId,
                         form = form
                     ) {
                         onNavigateBack()
                     }
+                    error = hasil
+                    menyimpan = !hasil.adaError
                 }
             ) {
                 Text(
@@ -430,7 +499,8 @@ private fun HydrationFormContent(
 
             TextButton(
                 modifier = Modifier.fillMaxWidth(),
-                onClick = onNavigateBack
+                enabled = !menyimpan,
+                onClick = mintaKeluar
             ) {
                 Text("Batal")
             }
