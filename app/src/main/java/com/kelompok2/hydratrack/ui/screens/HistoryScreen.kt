@@ -18,6 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.lazy.LazyRow
+import com.kelompok2.hydratrack.UrutanRiwayat
 import com.kelompok2.hydratrack.daftarJenisMinuman
 import com.kelompok2.hydratrack.data.HydrationRecordEntity
 import com.kelompok2.hydratrack.ui.theme.*
@@ -34,6 +36,7 @@ fun HistoryScreen(
 ) {
     val daftar by vm.riwayat.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
+    val urutan by vm.urutan.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
 
@@ -211,6 +214,24 @@ fun HistoryScreen(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold
             )
+
+            // Heka: pilihan urutan daftar
+            LazyRow(
+                modifier = Modifier.padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(UrutanRiwayat.entries) { pilihan ->
+                    FilterChip(
+                        selected = urutan == pilihan,
+                        onClick = {
+                            vm.aturUrutan(pilihan)
+                        },
+                        label = {
+                            Text(pilihan.label)
+                        }
+                    )
+                }
+            }
         }
 
         if (daftar.isEmpty()) {

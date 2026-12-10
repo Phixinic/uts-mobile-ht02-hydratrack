@@ -8,6 +8,8 @@ import com.kelompok2.hydratrack.ErrorForm
 import com.kelompok2.hydratrack.FormCatatan
 import com.kelompok2.hydratrack.RingkasanDashboard
 import com.kelompok2.hydratrack.TARGET_DEFAULT
+import com.kelompok2.hydratrack.UrutanRiwayat
+import com.kelompok2.hydratrack.urutkanCatatan
 import com.kelompok2.hydratrack.buatRingkasan
 import com.kelompok2.hydratrack.buatDataSimulasi
 import com.kelompok2.hydratrack.data.AppDatabase
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -66,12 +69,21 @@ class HydrationViewModel(application: Application) : AndroidViewModel(applicatio
     private val _filter = MutableStateFlow(FilterRiwayat())
     val filter: StateFlow<FilterRiwayat> = _filter.asStateFlow()
 
-    // Setiap filter berubah, query lama dibatalkan dan diganti query baru
+    private val _urutan = MutableStateFlow(UrutanRiwayat.TERBARU)
+    val urutan: StateFlow<UrutanRiwayat> = _urutan.asStateFlow()
+
+    // Setiap filter berubah, query lama dibatalkan dan diganti query baru.
+    // Hasilnya lalu diurutkan sesuai pilihan urutan (tanpa query ulang).
     @OptIn(ExperimentalCoroutinesApi::class)
     val riwayat: StateFlow<List<HydrationRecordEntity>> =
         _filter
             .flatMapLatest { f -> repository.catatanTersaring(f.tanggal, f.jenis) }
+            .combine(_urutan) { daftar, u -> urutkanCatatan(daftar, u) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun aturUrutan(urutan: UrutanRiwayat) {
+        _urutan.value = urutan
+    }
 
     fun aturFilterTanggal(tanggal: String?) {
         _filter.value = _filter.value.copy(tanggal = tanggal?.takeIf { it.isNotBlank() })
