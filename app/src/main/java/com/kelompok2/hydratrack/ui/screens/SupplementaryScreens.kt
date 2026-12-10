@@ -183,6 +183,54 @@ fun ProfileScreen(
     val ringkasan by vm.ringkasan
         .collectAsStateWithLifecycle()
 
+    // Heka: konfirmasi sebelum menambah data contoh
+    var tampilDialogSimulasi by remember {
+        mutableStateOf(false)
+    }
+
+    var mengisiSimulasi by remember {
+        mutableStateOf(false)
+    }
+
+    if (tampilDialogSimulasi) {
+        AlertDialog(
+            onDismissRequest = {
+                tampilDialogSimulasi = false
+            },
+            title = {
+                Text("Isi data simulasi?")
+            },
+            text = {
+                Text(
+                    "Sebanyak 20 catatan contoh untuk 7 hari terakhir akan ditambahkan. " +
+                        "Catatan yang sudah ada tidak dihapus."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        tampilDialogSimulasi = false
+                        mengisiSimulasi = true
+                        vm.isiDataSimulasi {
+                            mengisiSimulasi = false
+                        }
+                    }
+                ) {
+                    Text("Tambahkan")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        tampilDialogSimulasi = false
+                    }
+                ) {
+                    Text("Batal")
+                }
+            }
+        )
+    }
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -345,6 +393,54 @@ fun ProfileScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+        }
+
+        // DATA SIMULASI (Heka)
+        item {
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surface
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement =
+                        Arrangement.spacedBy(10.dp)
+                ) {
+
+                    Text(
+                        text = "Data Demo",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+
+                    Text(
+                        text = "Tambahkan catatan contoh 7 hari terakhir untuk mencoba Dashboard, Riwayat, filter, dan grafik.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    OutlinedButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !mengisiSimulasi,
+                        onClick = {
+                            tampilDialogSimulasi = true
+                        }
+                    ) {
+                        Text(
+                            if (mengisiSimulasi) {
+                                "Menambahkan…"
+                            } else {
+                                "Isi Data Simulasi"
+                            }
+                        )
+                    }
                 }
             }
         }

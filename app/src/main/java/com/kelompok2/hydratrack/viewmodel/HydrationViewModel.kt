@@ -9,6 +9,7 @@ import com.kelompok2.hydratrack.FormCatatan
 import com.kelompok2.hydratrack.RingkasanDashboard
 import com.kelompok2.hydratrack.TARGET_DEFAULT
 import com.kelompok2.hydratrack.buatRingkasan
+import com.kelompok2.hydratrack.buatDataSimulasi
 import com.kelompok2.hydratrack.data.AppDatabase
 import com.kelompok2.hydratrack.data.HydrationRecordEntity
 import com.kelompok2.hydratrack.data.HydrationRepository
@@ -159,6 +160,21 @@ class HydrationViewModel(application: Application) : AndroidViewModel(applicatio
                 selesai()
             } catch (e: SQLiteException) {
                 _pesan.emit("Gagal menghapus catatan")
+            }
+        }
+    }
+
+    // DATA SIMULASI: menambah catatan contoh 7 hari terakhir untuk demo.
+    // Data lama tidak dihapus; semua id = 0 sehingga Room membuat id baru.
+    fun isiDataSimulasi(selesai: () -> Unit = {}) {
+        viewModelScope.launch {
+            try {
+                val data = buatDataSimulasi(tanggalHariIni())
+                data.forEach { repository.tambah(it) }
+                _pesan.emit("${data.size} catatan contoh berhasil ditambahkan")
+                selesai()
+            } catch (e: SQLiteException) {
+                _pesan.emit("Gagal menambahkan data simulasi")
             }
         }
     }
