@@ -28,7 +28,8 @@ val vm: HydrationViewModel = viewModel()
 |---|---|---|---|
 | `vm.ringkasan` | `StateFlow<RingkasanDashboard>` | Dashboard | Otomatis berubah setiap data ditambah/diubah/dihapus |
 | `vm.semuaCatatan` | `StateFlow<List<HydrationRecordEntity>>` | Dashboard (opsional) | Semua catatan, terbaru di atas |
-| `vm.riwayat` | `StateFlow<List<HydrationRecordEntity>>` | Riwayat | Sudah tersaring sesuai `filter` |
+| `vm.riwayat` | `StateFlow<List<HydrationRecordEntity>>` | Riwayat | Sudah tersaring sesuai `filter` dan diurutkan sesuai `urutan` |
+| `vm.urutan` | `StateFlow<UrutanRiwayat>` | Riwayat | Terbaru, terlama, volume terbesar |
 | `vm.filter` | `StateFlow<FilterRiwayat>` | Riwayat | `tanggal`, `jenis`, `aktif` |
 | `vm.catatanById(id)` | `Flow<HydrationRecordEntity?>` | Detail, Form Ubah | `null` jika data sudah dihapus |
 | `vm.pesan` | `SharedFlow<String>` | Semua layar (Snackbar) | "Catatan berhasil disimpan", dst. |
@@ -65,6 +66,8 @@ Target hari ini = `targetPribadi` pada catatan **terakhir** hari ini; jika belum
 | `vm.aturFilterTanggal("2026-12-08")` / `vm.aturFilterTanggal(null)` | Riwayat | `null` = hapus filter tanggal |
 | `vm.aturFilterJenis("Teh")` / `vm.aturFilterJenis(null)` | Riwayat | `null` = semua jenis |
 | `vm.hapusFilter()` | Riwayat | Reset semua filter |
+| `vm.aturUrutan(urutan)` | Riwayat | Mengubah urutan hasil tanpa menghapus filter |
+| `vm.isiDataSimulasi { ... }` | Profile | Menambah data contoh tujuh hari, tidak menghapus catatan lama |
 
 ## Form: validasi
 
@@ -96,5 +99,9 @@ Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { ... }
 ## Keputusan tentang `CatatanMinum.kt`
 
 `CatatanMinum` adalah model data versi UTS (disimpan di memori). Di UAS digantikan oleh `HydrationRecordEntity`.
-File ini **tetap dipertahankan** selama `MainActivity.kt` versi UTS masih dipakai, lalu **dihapus** saat layar UTS sudah diganti 4 layar baru, supaya tidak ada dua model data yang sama.
+File `CatatanMinum.kt` adalah artefak UTS yang masih terlihat pada ekspor kode. Jangan menghapusnya sebelum memastikan tidak ada referensi yang masih digunakan; model penyimpanan aktif UAS adalah `HydrationRecordEntity`.
 Validasi dan rumus ringkasan dari UTS tetap dipakai ulang lewat `HydraLogic.kt`.
+
+## Catatan integrasi
+
+NavGraph menggunakan satu ViewModel untuk enam layar (empat utama, Analytics dan Profile). Callback `selesai` pada operasi simpan/hapus/data simulasi dipanggil setelah operasi berhasil. Jika terjadi `SQLiteException`, ViewModel mengirim pesan kegagalan; penanganan status loading pada jalur gagal perlu diverifikasi bersama sebelum rilis.
