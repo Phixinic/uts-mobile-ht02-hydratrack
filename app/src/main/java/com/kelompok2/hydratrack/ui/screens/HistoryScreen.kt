@@ -22,7 +22,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import com.kelompok2.hydratrack.UrutanRiwayat
 import com.kelompok2.hydratrack.daftarJenisMinuman
 import com.kelompok2.hydratrack.data.HydrationRecordEntity
-import com.kelompok2.hydratrack.ui.theme.*
+import com.kelompok2.hydratrack.ui.components.DrinkIcon
+import androidx.compose.ui.text.style.TextOverflow
 import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
 import java.util.Calendar
 import java.util.Locale
@@ -48,11 +49,12 @@ fun HistoryScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(20.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
         item {
+            TextButton(onClick = onNavigateBack) { Text("‹ Kembali") }
             Text(
                 text = "Records",
                 style = MaterialTheme.typography.headlineMedium,
@@ -77,28 +79,29 @@ fun HistoryScreen(
                         .background(
                             Brush.horizontalGradient(
                                 listOf(
-                                    GradientStart,
-                                    GradientMiddle,
-                                    GradientEnd
+                                    Color(0xFF233DB1),
+                                    Color(0xFF12658D)
                                 )
                             )
                         )
-                        .padding(24.dp)
+                        .padding(20.dp)
                 ) {
                     Text(
                         text = "Total konsumsi terfilter",
+                        style = MaterialTheme.typography.bodyMedium,
                         color = Color.White
                     )
 
                     Text(
-                        text = "${daftar.sumOf { it.jumlahMl }} mL",
-                        style = MaterialTheme.typography.headlineLarge,
+                        text = "${String.format(Locale("id", "ID"), "%,d", daftar.sumOf { it.jumlahMl.toLong() })} mL",
+                        style = MaterialTheme.typography.headlineMedium,
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold
                     )
 
                     Text(
                         text = "${daftar.size} catatan minum",
+                        style = MaterialTheme.typography.bodySmall,
                         color = Color.White
                     )
                 }
@@ -107,7 +110,7 @@ fun HistoryScreen(
 
         item {
             Card(
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
@@ -198,6 +201,7 @@ fun HistoryScreen(
                     }
 
                     TextButton(
+                        enabled = filter.tanggal != null || filter.jenis != null,
                         onClick = {
                             vm.hapusFilter()
                         }
@@ -254,7 +258,8 @@ fun HistoryScreen(
                         verticalArrangement =
                             Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("Belum ada catatan")
+                        DrinkIcon("Air putih")
+                        Text("Belum ada catatan", style = MaterialTheme.typography.titleMedium)
 
                         Text(
                             text = "Tambahkan catatan atau ubah filter.",
@@ -297,42 +302,25 @@ private fun HistoryRecordCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
 
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .background(
-                        IconBackground,
-                        RoundedCornerShape(16.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = when (record.jenisMinuman.lowercase()) {
-                        "teh" -> "🍵"
-                        "susu" -> "🥛"
-                        "jus" -> "🧃"
-                        else -> "💧"
-                    }
-                )
-            }
+            DrinkIcon(record.jenisMinuman)
 
             Column(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
                     text = record.jenisMinuman,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
 
@@ -346,13 +334,16 @@ private fun HistoryRecordCard(
                     Text(
                         text = record.catatan,
                         style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
             Text(
-                text = "${record.jumlahMl} mL",
+                text = "${String.format(Locale("id", "ID"), "%,d", record.jumlahMl)} mL",
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold
             )

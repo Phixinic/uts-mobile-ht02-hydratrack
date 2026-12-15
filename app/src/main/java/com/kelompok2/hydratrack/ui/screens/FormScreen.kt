@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kelompok2.hydratrack.ui.components.DrinkIcon
 import com.kelompok2.hydratrack.ErrorForm
 import com.kelompok2.hydratrack.FormCatatan
 import com.kelompok2.hydratrack.daftarJenisMinuman
@@ -182,7 +183,7 @@ private fun HydrationFormContent(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(20.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
@@ -220,9 +221,11 @@ private fun HydrationFormContent(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(18.dp),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
+
+                    Text("Waktu konsumsi", style = MaterialTheme.typography.titleMedium)
 
                     // TANGGAL
                     HydraFormField(
@@ -299,6 +302,9 @@ private fun HydrationFormContent(
                         Text("Pilih Jam")
                     }
 
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Text("Informasi minuman", style = MaterialTheme.typography.titleMedium)
+
                     // JUMLAH MINUMAN
                     HydraFormField(
                         value = form.jumlah,
@@ -367,9 +373,8 @@ private fun HydrationFormContent(
                             daftarJenisMinuman.forEach { jenis ->
 
                                 DropdownMenuItem(
-                                    text = {
-                                        Text(jenis)
-                                    },
+                                    text = { Text(jenis) },
+                                    leadingIcon = { DrinkIcon(jenis) },
                                     onClick = {
                                         form = form.copy(
                                             jenis = jenis
@@ -389,6 +394,9 @@ private fun HydrationFormContent(
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
+
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Text("Target dan catatan", style = MaterialTheme.typography.titleMedium)
 
                     // TARGET PRIBADI
                     HydraFormField(
@@ -462,7 +470,7 @@ private fun HydrationFormContent(
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(18.dp),
                 enabled = !menyimpan,
                 onClick = {
@@ -477,7 +485,9 @@ private fun HydrationFormContent(
                 }
             ) {
                 Text(
-                    if (isEdit) {
+                    if (menyimpan) {
+                        "Menyimpan…"
+                    } else if (isEdit) {
                         "Simpan Perubahan"
                     } else {
                         "Simpan Catatan"

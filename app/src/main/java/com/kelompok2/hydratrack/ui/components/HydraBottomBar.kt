@@ -44,17 +44,17 @@ fun HydraBottomBar(
     onRecordsClick: () -> Unit,
     onProfileClick: () -> Unit
 ) {
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 5.dp).height(88.dp)) {
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 8.dp, vertical = 5.dp).height(88.dp)) {
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(64.dp).shadow(6.dp, RoundedCornerShape(27.dp)).clip(RoundedCornerShape(27.dp)).background(Brush.verticalGradient(listOf(Color(0xFF194478), NavigationBackground))))
         Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(64.dp).padding(horizontal = 4.dp).selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
             NavigationItem("Home", "home", currentRoute == "dashboard", onHomeClick, Modifier.weight(1f))
             NavigationItem("Analytics", "analytics", currentRoute == "analytics", onAnalyticsClick, Modifier.weight(1f))
-            Spacer(Modifier.width(60.dp))
+            Spacer(Modifier.width(56.dp))
             NavigationItem("Records", "records", currentRoute == "riwayat", onRecordsClick, Modifier.weight(1f))
             NavigationItem("Profile", "profile", currentRoute == "profile", onProfileClick, Modifier.weight(1f))
         }
         Box(
-            Modifier.align(Alignment.TopCenter).size(60.dp).shadow(7.dp, CircleShape).clip(CircleShape)
+            Modifier.align(Alignment.TopCenter).size(56.dp).shadow(7.dp, CircleShape).clip(CircleShape)
                 .background(Brush.linearGradient(listOf(Color(0xFF3052D4), Color(0xFF0877A5))))
                 .border(2.dp, Color.White, CircleShape)
                 .semantics { contentDescription = "Tambah catatan minum" }
@@ -72,7 +72,7 @@ private fun NavigationItem(label: String, glyph: String, selected: Boolean, onCl
     Column(modifier.fillMaxHeight().clip(RoundedCornerShape(15.dp)).selectable(selected, role = Role.Tab, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         NavigationGlyph(glyph, tint, Modifier.size(21.dp))
         Spacer(Modifier.height(3.dp))
-        Text(label, color = if (selected) NavigationActive else NavigationInactive, fontSize = 9.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, color = if (selected) NavigationActive else NavigationInactive, style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(4.dp))
         Box(Modifier.width(18.dp).height(3.dp).clip(CircleShape).background(if (selected) Color(0xFF83E3FF) else Color.Transparent))
     }

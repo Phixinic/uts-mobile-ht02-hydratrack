@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kelompok2.hydratrack.ui.components.InteractiveHydrationChart
+import com.kelompok2.hydratrack.ui.components.DrinkIcon
 import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -62,7 +64,7 @@ fun AnalyticsScreen(
             .background(
                 MaterialTheme.colorScheme.background
             ),
-        contentPadding = PaddingValues(20.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
@@ -70,7 +72,7 @@ fun AnalyticsScreen(
 
             Text(
                 text = "Analytics",
-                style = MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold
             )
 
@@ -93,7 +95,7 @@ fun AnalyticsScreen(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(8.dp)
                 ) {
@@ -101,8 +103,8 @@ fun AnalyticsScreen(
                     Text("Total konsumsi tercatat")
 
                     Text(
-                        text = "${ringkasan.totalCairanMl} mL",
-                        style = MaterialTheme.typography.headlineLarge
+                        text = "${String.format(Locale("id", "ID"), "%,d", ringkasan.totalCairanMl)} mL",
+                        style = MaterialTheme.typography.headlineMedium
                     )
 
                     Text(
@@ -117,6 +119,8 @@ fun AnalyticsScreen(
                 }
             }
         }
+
+        item { InteractiveHydrationChart(catatan) }
 
         item {
 
@@ -149,10 +153,11 @@ fun AnalyticsScreen(
                             Arrangement.SpaceBetween
                     ) {
 
-                        Text(data.first)
+                        Text(data.first, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
 
                         Text(
-                            text = "${data.second} mL",
+                            text = "${String.format(Locale("id", "ID"), "%,d", data.second)} mL",
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -237,8 +242,8 @@ fun ProfileScreen(
             .background(
                 MaterialTheme.colorScheme.background
             ),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
         // HEADER
@@ -246,7 +251,7 @@ fun ProfileScreen(
 
             Text(
                 text = "Profile",
-                style = MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold
             )
 
@@ -270,11 +275,12 @@ fun ProfileScreen(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(24.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(8.dp)
                 ) {
 
+                    DrinkIcon("Air putih")
                     Text(
                         text = "HydraTrack",
                         style = MaterialTheme.typography.headlineMedium,
@@ -319,7 +325,7 @@ fun ProfileScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp),
+                        .padding(16.dp),
                     verticalAlignment =
                         Alignment.CenterVertically,
                     horizontalArrangement =
@@ -371,7 +377,7 @@ fun ProfileScreen(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(10.dp)
                 ) {
@@ -410,7 +416,7 @@ fun ProfileScreen(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(10.dp)
                 ) {
@@ -458,7 +464,7 @@ fun ProfileScreen(
             ) {
 
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(10.dp)
                 ) {

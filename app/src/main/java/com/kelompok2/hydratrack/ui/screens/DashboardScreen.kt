@@ -46,7 +46,7 @@ fun DashboardScreen(
         percent = summary.persenTarget.toFloat(),
         totalAll = summary.totalCairanMl,
         countAll = summary.jumlahCatatan,
-        mostFrequent = summary.jenisTerbanyak?.toString() ?: "Belum ada",
+        mostFrequent = summary.jenisTerbanyak,
         message = summary.pesan,
         records = records,
         onNavigateToHistory = onNavigateToHistory,
@@ -73,7 +73,7 @@ private fun DashboardContent(
     val todayRecords = records.filter { it.tanggal == today }.sortedWith(compareByDescending<HydrationRecordEntity> { it.waktu }.thenByDescending { it.id })
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item { DashboardHeader() }
@@ -143,14 +143,15 @@ private fun TodayCard(total: Int, target: Int, percent: Float, message: String) 
             drawCircle(CyanBlue.copy(alpha = .17f), size.width*.33f, Offset(size.width*.97f, size.height*.10f))
             drawCircle(SkyBlue.copy(alpha = .10f), size.width*.25f, Offset(size.width*.97f, size.height*.10f))
         }
-        Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text("Hidrasi Hari Ini", color = Color.White, style = MaterialTheme.typography.bodyMedium)
-                Text("${formatMl(total)} mL", color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
+                Text("${formatMl(total)} mL", color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                 Text("Target ${formatMl(target)} mL", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                Text("Sisa ${formatMl((target - total).coerceAtLeast(0))} mL", color = Color.White, style = MaterialTheme.typography.bodySmall)
                 Text(message, color = Color.White, style = MaterialTheme.typography.bodySmall)
             }
-            CircularHydrationProgress(percent)
+            CircularHydrationProgress(percent, Modifier.size(84.dp))
         }
     }
 }

@@ -14,7 +14,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.kelompok2.hydratrack.ui.theme.*
+import com.kelompok2.hydratrack.ui.components.DrinkIcon
+import androidx.compose.ui.text.style.TextAlign
+import java.util.Locale
 import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
 
 @Composable
@@ -63,8 +65,8 @@ fun DetailScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
         item {
@@ -84,7 +86,7 @@ fun DetailScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(26.dp)
+                shape = RoundedCornerShape(24.dp)
             ) {
                 Column(
                     modifier = Modifier
@@ -92,25 +94,26 @@ fun DetailScreen(
                         .background(
                             Brush.horizontalGradient(
                                 listOf(
-                                    GradientStart,
-                                    GradientMiddle,
-                                    GradientEnd
+                                    Color(0xFF233DB1),
+                                    Color(0xFF12658D)
                                 )
                             )
                         )
-                        .padding(30.dp),
+                        .padding(20.dp),
                     horizontalAlignment =
                         Alignment.CenterHorizontally,
                     verticalArrangement =
                         Arrangement.spacedBy(10.dp)
                 ) {
+                    DrinkIcon(record.jenisMinuman)
                     Text(
                         text = record.jenisMinuman,
+                        style = MaterialTheme.typography.titleMedium,
                         color = Color.White
                     )
 
                     Text(
-                        text = "${record.jumlahMl} mL",
+                        text = "${String.format(Locale("id", "ID"), "%,d", record.jumlahMl)} mL",
                         style = MaterialTheme.typography.displaySmall,
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold
@@ -134,45 +137,47 @@ fun DetailScreen(
                 )
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
                     verticalArrangement =
                         Arrangement.spacedBy(16.dp)
                 ) {
+
+                    Text("Informasi konsumsi", style = MaterialTheme.typography.titleMedium)
 
                     DetailInformation(
                         label = "ID Catatan",
                         value = "#${record.id}"
                     )
 
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     DetailInformation(
                         label = "Tanggal",
                         value = record.tanggal
                     )
 
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     DetailInformation(
                         label = "Waktu",
                         value = record.waktu
                     )
 
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     DetailInformation(
                         label = "Jenis Minuman",
                         value = record.jenisMinuman
                     )
 
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     DetailInformation(
                         label = "Target Pribadi",
                         value = "${record.targetPribadi} mL"
                     )
 
-                    HorizontalDivider()
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     Text(
                         text = "Catatan",
@@ -193,7 +198,7 @@ fun DetailScreen(
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(18.dp),
                 onClick = {
                     onNavigateToEdit(record.id)
@@ -207,7 +212,7 @@ fun DetailScreen(
             OutlinedButton(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor =
@@ -272,7 +277,8 @@ private fun DetailInformation(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = label,
@@ -283,6 +289,9 @@ private fun DetailInformation(
 
         Text(
             text = value,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.End,
             fontWeight = FontWeight.Medium
         )
     }
