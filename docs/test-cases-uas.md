@@ -80,3 +80,25 @@ Ulangi TC-01 sampai TC-16 pada APK final menggunakan data simulasi (gunakan pera
 | TC-14 | Data simulasi dan ringkasan | Belum dikonfirmasi |
 | TC-15 | Persistensi | Belum dikonfirmasi |
 | TC-16 | Offline | Belum dikonfirmasi |
+
+## Hasil Pengujian Otomatis Akhir — 15 Desember 2026
+
+Pengujian otomatis akhir dilakukan menggunakan Gradle dan perangkat Vivo I2505 dengan Android 16.
+
+| Jenis Pengujian | Total Test | Pass | Fail | Skipped |
+|---|---:|---:|---:|---:|
+| Unit Test | 17 | 17 | 0 | 0 |
+| Instrumented Test | 13 | 13 | 0 | 0 |
+| **Total** | **30** | **30** | **0** | **0** |
+
+Tingkat keberhasilan pengujian otomatis: **100%**.
+
+Durasi pengujian instrumented: 15,446 detik.
+
+Seluruh pengujian otomatis pada laporan terakhir berhasil tanpa kegagalan maupun pengujian yang dilewati.
+
+### Bukti Pengujian
+
+- [Hasil Instrumented Test Akhir](testing/09_Final_Instrumented_Test.jpeg)
+
+Hasil pengujian otomatis ini dicatat secara terpisah dari hasil pengujian fungsional manual.
