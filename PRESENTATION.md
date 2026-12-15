@@ -1,50 +1,60 @@
-# Rencana Presentasi — HydraTrack (HT-02)
+# Rencana Presentasi UAS — HydraTrack (HT-02)
 
-Durasi total sekitar 10–12 menit.
+Durasi sesuai panduan UAS: 15–18 menit. Rencana pembagian berikut dapat disepakati bersama sebelum presentasi.
 
-## 1. Masalah, pengguna, dan batasan (2 menit) — Lucas Vincent Kurniawan Obedius Nobel
+| Bagian | Durasi | Penanggung jawab |
+| --- | --- | --- |
+| Masalah, pengguna, tujuan dan batas keselamatan | 2 menit | Lucas |
+| Perubahan UTS menuju UAS, arsitektur dan model data | 3 menit | Lucas dan Heka |
+| Demonstrasi aplikasi | 6 menit | Lucas (UI/navigasi), Heka (CRUD/data) |
+| Defense individual dan live modification | 4–7 menit | Kedua anggota |
 
-- Masalah: orang sibuk mudah lupa minum dan tidak tahu sudah minum berapa banyak.
-- Pengguna: mahasiswa, pekerja, masyarakat umum.
-- Solusi: mencatat setiap minum dan melihat progres terhadap target pribadi.
-- Batasan: edukatif saja, bukan alat diagnosis, tidak menentukan kebutuhan cairan medis, tidak untuk pasien dengan pembatasan cairan, data simulasi.
+## 1. Masalah dan perubahan
 
-## 2. Demonstrasi (4 menit) — Heka
+Jelaskan pencatatan konsumsi minuman harian, pengguna sasaran, target pribadi dan batas keselamatan. Bandingkan prototipe UTS satu layar dan state sementara dengan enam layar, Room, CRUD, filter, sorting, ringkasan, grafik serta tema tersimpan pada UAS. Tunjukkan `v1.0-uts` dan riwayat commit.
 
-1. Buka aplikasi: tunjukkan kartu target 0%, ringkasan 0, dan empty state.
-2. Tekan **Tambah Catatan** dengan form kosong: tunjukkan pesan error.
-3. Isi jumlah `abc`, lalu `-100`, lalu `3000`: tunjukkan aplikasi tidak crash.
-4. Ketik ulang di kolom yang error: pesan merah langsung hilang.
-5. Tekan **Jam Saat Ini**, pilih tombol cepat `250 mL`, pilih jenis, pilih catatan dari dropdown, lalu tambah. Ulangi sampai 3 data.
-6. Tunjukkan LazyColumn, ringkasan, dan progres berubah otomatis.
-7. Ubah target menjadi 500: tunjukkan pesan "tercapai".
-8. Geser Switch mode gelap.
-9. Tekan **Reset**: form kosong, target kembali 2000.
+## 2. Arsitektur
 
-## 3. Defense individual dan live modification (4–6 menit)
+UI Compose → ViewModel → Repository → DAO → Room. Jelaskan Entity dengan tujuh atribut, primary key otomatis, lima operasi inti DAO, query filter, dan StateFlow yang diperbarui saat data berubah. Tunjukkan rancangan database serta NavGraph. Lucas menjelaskan desain dan integrasi; Heka menjelaskan pengolahan data.
 
-### Pertanyaan yang mungkin muncul
+## 3. Demo (data simulasi)
 
-| Pertanyaan                                                   | Poin jawaban                                                                                                           |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Kenapa `jumlahMl` memakai `Int`?                             | Karena dijumlahkan dan dihitung persentasenya; String akan tersambung, bukan dijumlah                                  |
-| Kenapa target tidak ada di data class?                       | Target berlaku untuk satu hari, bukan tiap catatan, jadi disimpan sebagai state terpisah                               |
-| Kenapa logika dipisah ke `HydraLogic.kt`?                    | Aturan dan rumus ada di satu tempat; ubah `HydraRules` sekali, seluruh aplikasi ikut berubah                           |
-| Bagaimana aplikasi tidak crash saat diisi huruf?             | `toIntOrNull()` menghasilkan `null`, lalu operator Elvis `?:` mengembalikan pesan error                                |
-| Apa beda `remember` dan `mutableStateOf`?                    | `mutableStateOf` membuat nilai yang dipantau Compose; `remember` menjaga nilai itu tetap ada saat layar digambar ulang |
-| Apa beda `remember` dan `rememberSaveable`?                  | `rememberSaveable` tetap tersimpan saat layar diputar (rotasi); dipakai untuk tema dan target                          |
-| Kenapa memakai `mutableStateListOf`?                         | Supaya Compose tahu saat isi daftar bertambah, sehingga LazyColumn dan ringkasan ter-update otomatis                   |
-| Kenapa seluruh layar memakai satu LazyColumn?                | LazyColumn di dalam Column yang bisa di-scroll akan error; jadi header, form, dan ringkasan dijadikan `item`           |
-| Apa beda LazyColumn dan LazyRow?                             | LazyColumn menggulir vertikal (riwayat), LazyRow menggulir horizontal (tombol pilihan cepat)                           |
-| Apa beda `kosongkanForm()` dan `resetForm()`?                | Setelah tambah data, form dikosongkan tapi target tetap; tombol Reset juga mengembalikan target ke 2000                |
-| Bagaimana mode gelap bekerja?                                | State `isDarkTheme` menentukan `colorScheme` mana yang dipakai `MaterialTheme`; Switch mengubah state itu              |
-| Kenapa `total * 100 / target`, bukan `total / target * 100`? | Pembagian Int dibulatkan ke bawah; jika dibagi duluan hasilnya selalu 0                                                |
+1. Buka Dashboard; tunjukkan empat ringkasan wajib dan grafik.
+2. Tunjukkan empty state jika menggunakan database uji kosong. Tambah catatan valid: tanggal hari ini, 08:30, Air putih, 250 mL, target 2000 mL.
+3. Coba jumlah 2500 mL; tunjukkan error dan data ditolak. Perbaiki input, atau batalkan dengan dialog konfirmasi.
+4. Buka Records, pilih Detail, ubah 250 menjadi 330 mL dan jenis Teh. Tunjukkan perubahan data dan Snackbar.
+5. Uji konfirmasi hapus: Batal dahulu, lalu Hapus pada catatan simulasi yang boleh dihapus.
+6. Tunjukkan filter tanggal/jenis dan sorting; kembali ke Dashboard untuk melihat ringkasan otomatis.
+7. Tutup dan buka lagi aplikasi, tunjukkan catatan tetap tersimpan. Jika memungkinkan, uji mode pesawat. Analytics, tema gelap dan data simulasi dapat ditunjukkan jika waktu cukup.
+
+Siapkan data dan perangkat sebelum demo. Jangan menghapus data aplikasi utama tanpa backup; gunakan perangkat/profil uji untuk empty state.
+
+## 4. Hasil dan kontribusi
+
+Tunjukkan laporan 17 unit test dan 6 UI navigation test yang lulus pada 15 Desember 2026. Catatan Heka mencatat 16 skenario sesuai harapan pada 10–11 Desember dan 6 repository test lulus pada pengujian sebelumnya. Bedakan hasil historis dari hasil uji ulang APK final. Tunjukkan screenshot, changelog dan AI_USAGE. Snapshot `8d558f1`: Lucas 13, Heka 10, total 23 commit. Periksa jumlah terbaru sebelum presentasi.
+
+## 5. Defense individual
+
+| Pertanyaan | Poin jawaban |
+| --- | --- |
+| Mengapa Room? | Penyimpanan SQLite lokal dengan Entity, DAO dan database class; data bertahan setelah proses aplikasi ditutup. |
+| Mengapa jumlah dan target Int? | Data numerik bulat diperlukan untuk total dan persentase. |
+| Mengapa target ada pada Entity UAS? | Catatan UAS menyimpan target pribadi; ringkasan hari ini menggunakan target catatan terakhir pada hari ini, dengan default 2000 bila kosong. |
+| Apa fungsi DAO? | Insert, getAllRecords, getRecordById, update, delete dan query filter. |
+| Apa fungsi Repository dan ViewModel? | Repository menjembatani sumber data; ViewModel mengelola state, validasi, operasi, dan ringkasan. |
+| Bagaimana UI otomatis berubah? | UI mengamati StateFlow/Flow; perubahan data diteruskan dari Room melalui Repository dan ViewModel. |
+| Bagaimana navigasi tambah/ubah/detail? | Form menggunakan recordId 0 untuk tambah atau ID catatan untuk ubah; detail memakai ID; back stack untuk kembali. |
+| Bagaimana data tidak valid ditolak? | validasiForm memeriksa input sebelum simpan; angka yang tidak bisa diparsing ditangani tanpa crash. |
+| Bagaimana tema tersimpan? | Preferensi tema disimpan lokal; MaterialTheme menggunakan skema warna yang dipilih. |
+| Apa beda filter dan sorting? | Filter membatasi item, sorting mengubah urutan item yang ditampilkan. |
+| Apakah 23 test otomatis sama dengan 16 skenario UAS? | Tidak; jenis pengujian dan cakupannya berbeda. |
+| Apakah aplikasi menentukan kebutuhan cairan medis? | Tidak, hanya pencatatan dan pemantauan target pribadi. |
+| Bagaimana AI dipakai? | Jelaskan bantuan yang tercatat, perubahan pribadi, pengujian dan pemahaman sendiri. |
 
 ### Latihan live modification
 
-- Ubah batas maksimal jumlah menjadi 1500 mL (cukup ubah `HydraRules.MAX_ML`).
-- Tambah jenis minuman baru "Kopi" (tambah di `daftarJenisMinuman`).
-- Ubah target default dari 2000 menjadi 2500 (state `target`, `targetHarian`, dan `resetForm`).
-- Tambah tombol cepat 750 mL (tambah di `pilihanCepat`).
-- Tambah pilihan catatan "Saat bekerja" (tambah di `pilihanCatatanCepat`).
-- Ubah teks pesan progres di fungsi `pesanProgres`.
+- Lucas: ubah spacing, label atau warna komponen berdasarkan state, lalu build dan tunjukkan efeknya.
+- Heka: ubah pesan validasi atau logika sorting, lalu jalankan test terkait.
+- Keduanya: latihan menelusuri jalur simpan dari UI ke DAO dan menjelaskan perubahan ringkasan.
+
+Panduan ini bukan file slide presentasi final; siapkan media presentasi sesuai ketentuan pengumpulan.

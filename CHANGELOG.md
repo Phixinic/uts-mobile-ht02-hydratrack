@@ -2,7 +2,15 @@
 
 Seluruh catatan perubahan proyek HydraTrack dari versi UTS menuju UAS didokumentasikan pada file ini.
 
-## [v2.0-uas] - 2026-12-11 - Tahap UAS
+## [v2.0-uas] - Tahap UAS (dalam persiapan rilis)
+
+### Pembaruan 15 Desember 2026
+- Penyempurnaan layout, spacing, tipografi dan konsistensi Material 3 pada enam file UI (`03ca140`) — Lucas.
+- Delapan screenshot aplikasi dan bukti pengujian (`8d558f1`) — Lucas.
+- Build debug berhasil; laporan unit test 17/17 dan UI navigation test 6/6 pada percobaan terakhir.
+- Dokumentasi UAS diperbarui; APK final dan tag rilis diverifikasi sebelum pengumpulan.
+
+### Pengembangan sampai 11 Desember 2026
 ### Added
 - Penyimpanan permanen dengan Room Database (`HydrationRecordEntity`, `HydrationDao`, `AppDatabase`) - Lucas
 - Lapisan data `HydrationRepository` dan `HydrationViewModel` (StateFlow, filter, ringkasan, pesan hasil operasi) - Heka

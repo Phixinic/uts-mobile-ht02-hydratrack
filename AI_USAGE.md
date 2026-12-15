@@ -1,15 +1,6 @@
 # Catatan Penggunaan AI (AI Usage Log)
 
-| Tanggal         | Fitur / Komponen           | Alat AI | Deskripsi Bantuan AI                                         |
-| :-------------- | :------------------------- | :------ | :----------------------------------------------------------- |
-| 29 Oktober 2026 | Konversi Layout UI         | Gemini  | Pembentukan struktur UI Jetpack Compose & Material 3         |
-| 29 Oktober 2026 | Fitur Pilihan Cepat Volume | Gemini  | Pembuatan `LazyRow` tombol cepat volume air (50 - 500 mL)    |
-| 29 Oktober 2026 | Dropdown Catatan           | Gemini  | Implementasi `ExposedDropdownMenuBox` untuk catatan otomatis |
-| 29 Oktober 2026 | Asset Ikon Aplikasi        | Gemini  | Panduan pembuatan Adaptive Icon melalui Image Asset          |
-
-# Penggunaan AI — HydraTrack (HT-02)
-
-Dokumen ini mencatat seluruh penggunaan AI yang memengaruhi proyek, sesuai kebijakan penggunaan AI pada Proyek UTS.
+Dokumen ini mencatat seluruh penggunaan AI yang memengaruhi proyek, sesuai kebijakan penggunaan AI pada Proyek UTS dan UAS.
 
 > Kolom **Modifikasi dan pemahaman** wajib ditulis dengan kata-kata sendiri oleh anggota yang menggunakan AI.
 
@@ -48,3 +39,17 @@ Dokumen ini mencatat seluruh penggunaan AI yang memengaruhi proyek, sesuai kebij
 | 11 Des 2026 | Claude (Anthropic) | Menyediakan data untuk demo dan pengujian     | Meminta tombol isi data simulasi                                          | `DataSimulasi.kt`, `isiDataSimulasi()`, kartu Data Demo di Profile, `DataSimulasiTest.kt`             | Mencoba tombol Isi Data Simulasi di Profile dan mengecek Dashboard, Riwayat, dan grafik ikut terisi            |
 | 11 Des 2026 | Claude (Anthropic) | Memudahkan membaca riwayat                    | Meminta pilihan urutan riwayat                                            | `UrutanRiwayat.kt`, `aturUrutan()`, chip urutan di Riwayat, `UrutanRiwayatTest.kt`                    | Mencoba urutan Terbaru, Terlama, dan Volume di HP, juga saat filter jenis aktif                                |
 | 11 Des 2026 | Claude (Anthropic) | Menyusun dokumentasi UAS                      | Meminta kerangka test case, catatan AI, dan changelog                     | `docs/test-cases-uas.md`, bagian UAS di `AI_USAGE.md` dan `CHANGELOG.md`                              | Mengisi hasil aktual dari pengujian sendiri                                                                    |
+
+## Tahap UAS — Lucas Vincent Kurniawan Obedius Nobel
+
+| Tanggal | Alat AI | Prompt (ringkas) | Tujuan | Bagian yang digunakan | Modifikasi, pengujian, dan pemahaman mahasiswa |
+| --- | --- | --- | --- | --- | --- |
+| Awal Desember 2026 (tanggal Gemini perlu dikonfirmasi) | Gemini | Melanjutkan proyek UTS menuju UAS, konfigurasi dependensi dan rancangan layar | Menyiapkan fondasi proyek | Rencana pengembangan dan konfigurasi Navigation Compose, Room, KSP | Konfirmasi tanggal dan bagian yang benar-benar diadopsi; tulis penjelasan pribadi. |
+| 8 Des 2026 | ChatGPT | Meminta langkah pengembangan Entity, DAO, database, tema dan navigasi | Membuat fondasi Room dan UI | Panduan Kotlin, design system Poppins, struktur paket dan NavGraph | Integrasi dan commit fondasi/tema tercatat di Git; jelaskan pemahaman pribadi. |
+| 9 Des 2026 | ChatGPT | Meminta kode lengkap layar dan integrasi ViewModel berdasarkan kontrak Heka | Menghubungkan UI dengan data | Dashboard, riwayat, detail, form, bottom navigation dan tema tersimpan | Integrasi dan build; jelaskan penggunaan state, callback, dan navigasi dengan kata sendiri. |
+| 9 Des 2026 | ChatGPT | Meminta bantuan membuat UI test serta mengatasi error No compose hierarchies dan lifecycle CREATED/RESUMED | Menguji navigasi | `HydraNavigationTest.kt`, panduan debugging dan pengujian ulang | Enam skenario lulus pada percobaan terakhir; jelaskan penyebab dan perbaikan yang benar-benar dilakukan. |
+| 9 Des 2026 | ChatGPT | Meminta paket grafik interaktif, circular progress, ikon minuman, Dashboard dan bottom bar | Penyempurnaan UI tahap pertama | `HydrationChart.kt`, `CircularHydrationProgress.kt`, `DrinkIcon.kt`, `DashboardScreen.kt`, `HydraBottomBar.kt` | Paket diintegrasikan, dibangun dan di-commit; jelaskan bagian yang ditinjau/dimodifikasi. |
+| 15 Des 2026 | ChatGPT | Meminta penyempurnaan UI dari kode terbaru tanpa menghapus fitur Heka | Konsistensi Material 3, spacing dan tipografi | Enam file layar/komponen UI (commit `03ca140`) | Build berhasil, laporan unit test 17/17 dan UI test 6/6; screenshot dan commit dilakukan. Tambahkan penjelasan pribadi. |
+| 15 Des 2026 | ChatGPT | Meminta langkah pengambilan bukti pengujian, APK versi uji, serta finalisasi dokumentasi dari ekspor terbaru | Melengkapi bukti dan dokumen UAS | Panduan Git, APK, README, AI_USAGE, CONTRIBUTIONS, CHANGELOG, PRESENTATION, test case dan rancangan | Screenshot diunggah pada `8d558f1`; revisi dokumentasi berbantuan AI perlu ditinjau dan dikonfirmasi oleh anggota sebelum commit. |
+
+Catatan verifikasi: tanggal di atas mengikuti riwayat pengerjaan yang tersedia; perbaiki jika berbeda dari riwayat aktual. Kedua anggota wajib melengkapi bagian pemahaman dengan kata-kata sendiri, termasuk placeholder pada catatan UTS. Tidak menyatakan hasil pengujian yang belum dilakukan.
