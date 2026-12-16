@@ -49,6 +49,9 @@ Kedua anggota bertanggung jawab memahami dan mampu menjelaskan source code; kema
 | `c468a26`, `0a0bd3c` | Grafik, circular progress, ikon minuman, Dashboard dan navigasi bawah |
 | `03ca140` | Penyempurnaan Material 3, spacing, tipografi dan layout enam file UI |
 | `8d558f1` | Screenshot aplikasi dan bukti pengujian |
+| `9fed5f4`, `070c571`, `ad9360f` | Penyempurnaan rancangan, README, catatan pengujian dan dokumentasi |
+| `d2158e5`, `e0abd04` | Integrasi Firebase berbantuan AI, Guest Mode, database per akun, penyesuaian UI test dan bukti pengujian |
+| `8d940e0` | Merge autentikasi ke master dan verifikasi build |
 
 ### Farid Heka Magfirio
 
@@ -59,14 +62,15 @@ Kedua anggota bertanggung jawab memahami dan mampu menjelaskan source code; kema
 | `06cd84c` | Generator data simulasi dan pengujian terkait |
 | `551b42e` | Sorting riwayat dan pengujian terkait |
 | `0b63dde`, `2218fab`, `b955073` | Test case UAS, catatan penggunaan AI dan changelog |
+| `f5164a1` | Konfirmasi retest 16 skenario inti dan pembaruan catatan AI |
 
 ### Integrasi bersama
 
-Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Pengujian ulang 16 skenario pada versi final dilakukan Heka pada 16 Desember 2026 dan seluruhnya lulus.
+Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Heka mencatat retest 16/16 pada 16 Desember 2026 untuk commit `ad9360f` (sebelum Firebase). Lucas mencatat 13/13 instrumented test setelah penambahan Firebase, sebelum merge. Build dan task unit test setelah merge berhasil. Verifikasi manual autentikasi dan isolasi akun belum dikonfirmasi; instrumented test tidak diulang setelah merge.
 
 ### Rekap Git
 
-Snapshot pada commit `8d558f1` (15 Desember 2026), sejak tag `v1.0-uts`: Lucas (`Lucasnbl`) 13 commit, Heka 10 commit, total 23 commit. Jumlah minimum 8 per anggota dan 20 per kelompok telah terpenuhi pada snapshot tersebut. Riwayat tanggal dan substansi commit dapat diperiksa melalui Git; angka akan berubah setelah finalisasi.
+Snapshot pada commit `8d558f1` (15 Desember 2026), sejak tag `v1.0-uts`: Lucas (`Lucasnbl`) 13 commit, Heka 10 commit, total 23 commit. Jumlah minimum 8 per anggota dan 20 per kelompok telah terpenuhi pada snapshot tersebut. Riwayat tanggal dan substansi commit dapat diperiksa melalui Git. Snapshot master `8d940e0` pada 16 Desember 2026: Lucas 20, Heka 11, total 31 commit (termasuk merge). Angka dapat berubah setelah dokumentasi final; periksa substansi dan tanggal commit secara terpisah.
 
 ```powershell
 git --no-pager shortlog -sn v1.0-uts..HEAD

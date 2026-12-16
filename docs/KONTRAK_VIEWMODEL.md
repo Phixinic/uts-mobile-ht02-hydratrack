@@ -1,26 +1,25 @@
 # Kontrak ViewModel — HydraTrack UAS
 
-Panduan untuk menyambungkan layar Compose ke data Room. Semua layar memakai **satu** `HydrationViewModel`.
+Panduan untuk menyambungkan layar Compose ke data Room. Semua layar utama dalam satu sesi memakai **satu** `HydrationViewModel`. Autentikasi ditangani `AuthViewModel` secara terpisah.
 
 ## Alur data
 
 ```
-Layar Compose  ->  HydrationViewModel  ->  HydrationRepository  ->  HydrationDao  ->  Room (hydratrack_database)
+Layar Compose -> HydrationViewModel (per sesi) -> HydrationRepository -> HydrationDao -> Room (Guest atau akun)
 ```
 
 Layar **tidak pernah** memanggil DAO atau Repository langsung.
 
 ## Cara mengambil ViewModel
 
-Buat sekali di `NavGraph`/`MainActivity`, lalu kirim ke setiap layar sebagai parameter:
+Setelah Firebase, `AuthRoot` membentuk `HydrationViewModel(application, session.uid)` melalui `ViewModelProvider.Factory` dengan `ViewModelStoreOwner` terpisah per sesi. ViewModel diteruskan sebagai parameter `vm` ke `HydraNavGraph` dan layar; jangan membuat ViewModel default baru pada setiap layar karena dapat membuka database Guest.
 
 ```kotlin
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.kelompok2.hydratrack.viewmodel.HydrationViewModel
-
-val vm: HydrationViewModel = viewModel()
+// Di dalam factory AuthRoot; session.uid null hanya untuk Guest.
+return HydrationViewModel(app, session.uid) as T
 ```
+
+Konstruktor satu parameter tetap tersedia untuk Guest/pengujian lama. `AppDatabase.getDatabase(application, accountUid)` memilih file database. `AuthRoot` membuang ViewModelStore saat sesi keluar sehingga state navigasi, form dan cache tidak diteruskan ke sesi baru.
 
 ## Yang bisa dibaca layar (StateFlow)
 
@@ -104,4 +103,19 @@ Validasi dan rumus ringkasan dari UTS tetap dipakai ulang lewat `HydraLogic.kt`.
 
 ## Catatan integrasi
 
-NavGraph menggunakan satu ViewModel untuk enam layar (empat utama, Analytics dan Profile). Callback `selesai` pada operasi simpan/hapus/data simulasi dipanggil setelah operasi berhasil. Jika terjadi `SQLiteException`, ViewModel mengirim pesan kegagalan; penanganan status loading pada jalur gagal perlu diverifikasi bersama sebelum rilis.
+NavGraph menerima satu HydrationViewModel per sesi untuk enam layar (empat utama, Analytics dan Profile). Callback `selesai` pada operasi simpan/hapus/data simulasi dipanggil setelah operasi berhasil. Jika terjadi `SQLiteException`, ViewModel mengirim pesan kegagalan; penanganan status loading pada jalur gagal perlu diverifikasi bersama sebelum rilis.
+
+## Kontrak autentikasi
+
+| API `AuthViewModel` | Fungsi |
+| --- | --- |
+| `state` | StateFlow berisi `AuthState(session, busy, error, notice)` |
+| `login(email, password)` | Login email/password melalui Firebase |
+| `register(email, password, confirmation)` | Validasi dan pembuatan akun |
+| `reset(email)` | Meminta email reset kata sandi |
+| `google(context)` | Credential Manager dengan Context layar dan autentikasi ID token melalui Firebase |
+| `guest()` | Sesi Guest lokal tanpa UID Firebase |
+| `logout()` | Mengakhiri sesi, menghapus flag Guest dan mencoba membersihkan state Credential Manager, tanpa menghapus catatan |
+| `clearMessage()` | Membersihkan error/notice ketika pindah halaman |
+
+`AuthSession.uid == null` berarti Guest; `AuthState.session == null` berarti belum memilih sesi. Profile menerima `accountLabel` dan callback `onLogout`. Kontrak operasi CRUD, validasi, filter, sorting dan ringkasan HydrationViewModel tetap berlaku untuk database sesi yang aktif. Tema tetap preferensi lokal perangkat, bukan preferensi terpisah per akun. Validasi isolasi data dan sesi pada perangkat masih diperlukan.
