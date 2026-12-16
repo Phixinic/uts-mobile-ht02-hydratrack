@@ -62,24 +62,26 @@ Bukti: [Build](testing/01_Build_Successful.jpeg), [Unit Test](testing/02_Unit_Te
 
 Ulangi TC-01 sampai TC-16 pada APK final menggunakan data simulasi (gunakan perangkat/profil uji terpisah untuk TC-01 agar tidak menghapus data yang diperlukan). Catat tanggal, perangkat, hasil aktual, dan defect apabila ada. Tabel ini tidak mengubah hasil historis di atas.
 
+Diuji ulang oleh Heka pada **16 Desember 2026** di HP **Xiaomi 2201117PG** menggunakan versi terbaru (commit `ad9360f`, setelah penyempurnaan UI Tahap 2). Hasil: **16 dari 16 skenario lulus**, tidak ditemukan regresi.
+
 | ID | Pemeriksaan | Hasil uji ulang APK final |
 | --- | --- | --- |
-| TC-01 | Database kosong | Belum dikonfirmasi |
-| TC-02 | Tambah valid | Belum dikonfirmasi |
-| TC-03 | Kolom wajib | Belum dikonfirmasi |
-| TC-04 | Jumlah tidak wajar | Belum dikonfirmasi |
-| TC-05 | Tanggal/waktu tidak valid | Belum dikonfirmasi |
-| TC-06 | Ubah catatan | Belum dikonfirmasi |
-| TC-07 | Batal dan buang perubahan | Belum dikonfirmasi |
-| TC-08 | Cegah simpan ganda | Belum dikonfirmasi |
-| TC-09 | Detail sesuai ID | Belum dikonfirmasi |
-| TC-10 | Hapus dan konfirmasi | Belum dikonfirmasi |
-| TC-11 | Filter tanggal | Belum dikonfirmasi |
-| TC-12 | Filter jenis/kombinasi/reset | Belum dikonfirmasi |
-| TC-13 | Sorting | Belum dikonfirmasi |
-| TC-14 | Data simulasi dan ringkasan | Belum dikonfirmasi |
-| TC-15 | Persistensi | Belum dikonfirmasi |
-| TC-16 | Offline | Belum dikonfirmasi |
+| TC-01 | Database kosong | ✅ Lulus |
+| TC-02 | Tambah valid | ✅ Lulus |
+| TC-03 | Kolom wajib | ✅ Lulus |
+| TC-04 | Jumlah tidak wajar | ✅ Lulus |
+| TC-05 | Tanggal/waktu tidak valid | ✅ Lulus |
+| TC-06 | Ubah catatan | ✅ Lulus |
+| TC-07 | Batal dan buang perubahan | ✅ Lulus |
+| TC-08 | Cegah simpan ganda | ✅ Lulus |
+| TC-09 | Detail sesuai ID | ✅ Lulus |
+| TC-10 | Hapus dan konfirmasi | ✅ Lulus |
+| TC-11 | Filter tanggal | ✅ Lulus |
+| TC-12 | Filter jenis/kombinasi/reset | ✅ Lulus |
+| TC-13 | Sorting | ✅ Lulus |
+| TC-14 | Data simulasi dan ringkasan | ✅ Lulus |
+| TC-15 | Persistensi | ✅ Lulus |
+| TC-16 | Offline | ✅ Lulus |
 
 ## Hasil Pengujian Otomatis Akhir — 15 Desember 2026
 

@@ -62,7 +62,7 @@ Kedua anggota bertanggung jawab memahami dan mampu menjelaskan source code; kema
 
 ### Integrasi bersama
 
-Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Review akhir bersama dan pengujian ulang APK final perlu dikonfirmasi.
+Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Pengujian ulang 16 skenario pada versi final dilakukan Heka pada 16 Desember 2026 dan seluruhnya lulus.
 
 ### Rekap Git
 
