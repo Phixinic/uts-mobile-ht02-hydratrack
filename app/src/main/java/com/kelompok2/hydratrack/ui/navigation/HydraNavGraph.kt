@@ -1,4 +1,3 @@
-
 package com.kelompok2.hydratrack.ui.navigation
 
 import androidx.compose.foundation.layout.padding
@@ -20,12 +19,13 @@ import kotlinx.coroutines.flow.collect
 @Composable
 fun HydraNavGraph(
     darkTheme: Boolean,
-    onThemeChange: (Boolean) -> Unit
+    onThemeChange: (Boolean) -> Unit,
+    vm: HydrationViewModel = viewModel(),
+    accountLabel: String = "Tamu",
+    onLogout: (() -> Unit)? = null
 ) {
 
     val navController = rememberNavController()
-
-    val vm: HydrationViewModel = viewModel()
 
     val snackbar = remember {
         SnackbarHostState()
@@ -174,7 +174,9 @@ fun HydraNavGraph(
                 ProfileScreen(
                     vm = vm,
                     darkTheme = darkTheme,
-                    onThemeChange = onThemeChange
+                    onThemeChange = onThemeChange,
+                    accountLabel = accountLabel,
+                    onLogout = onLogout
                 )
             }
 

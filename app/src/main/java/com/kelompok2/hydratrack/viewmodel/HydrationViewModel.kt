@@ -47,10 +47,13 @@ data class FilterRiwayat(
  * Layar hanya membaca StateFlow dan memanggil fungsi di sini,
  * tidak pernah menyentuh Room secara langsung.
  */
-class HydrationViewModel(application: Application) : AndroidViewModel(application) {
+class HydrationViewModel(application: Application, accountUid: String?) : AndroidViewModel(application) {
+
+    // Konstruktor lama tetap tersedia untuk pengujian/Guest.
+    constructor(application: Application) : this(application, null)
 
     private val repository =
-        HydrationRepository(AppDatabase.getDatabase(application).hydrationDao())
+        HydrationRepository(AppDatabase.getDatabase(application, accountUid).hydrationDao())
 
     // ===== DATA UNTUK DASHBOARD =====
 

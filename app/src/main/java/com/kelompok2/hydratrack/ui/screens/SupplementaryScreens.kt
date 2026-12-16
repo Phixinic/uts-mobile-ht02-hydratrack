@@ -1,4 +1,3 @@
-
 package com.kelompok2.hydratrack.ui.screens
 
 import androidx.compose.foundation.background
@@ -182,11 +181,24 @@ fun AnalyticsScreen(
 fun ProfileScreen(
     vm: HydrationViewModel,
     darkTheme: Boolean,
-    onThemeChange: (Boolean) -> Unit
+    onThemeChange: (Boolean) -> Unit,
+    accountLabel: String = "Tamu",
+    onLogout: (() -> Unit)? = null
 ) {
 
     val ringkasan by vm.ringkasan
         .collectAsStateWithLifecycle()
+
+    var confirmLogout by remember { mutableStateOf(false) }
+    if (confirmLogout) {
+        AlertDialog(
+            onDismissRequest = { confirmLogout = false },
+            title = { Text("Keluar dari sesi?") },
+            text = { Text("Catatan tetap tersimpan secara lokal untuk sesi ini.") },
+            confirmButton = { TextButton(onClick = { confirmLogout = false; onLogout?.invoke() }) { Text("Keluar") } },
+            dismissButton = { TextButton(onClick = { confirmLogout = false }) { Text("Batal") } }
+        )
+    }
 
     // Heka: konfirmasi sebelum menambah data contoh
     var tampilDialogSimulasi by remember {
@@ -296,6 +308,22 @@ fun ProfileScreen(
                         text = "Mode penyimpanan lokal",
                         style = MaterialTheme.typography.bodySmall
                     )
+                }
+            }
+        }
+
+        if (onLogout != null) {
+            item {
+                Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Akun", style = MaterialTheme.typography.titleLarge)
+                        Text(accountLabel, style = MaterialTheme.typography.bodyMedium)
+                        Text("Catatan tersimpan di perangkat ini, bukan di cloud.", style = MaterialTheme.typography.bodySmall)
+                        OutlinedButton(onClick = { confirmLogout = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(if (accountLabel == "Tamu") "Kembali ke halaman masuk" else "Keluar akun")
+                        }
+                    }
                 }
             }
         }

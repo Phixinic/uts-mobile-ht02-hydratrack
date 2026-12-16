@@ -1,4 +1,3 @@
-
 package com.kelompok2.hydratrack
 
 import android.os.Bundle
@@ -8,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.view.WindowCompat
-import com.kelompok2.hydratrack.ui.navigation.HydraNavGraph
+import com.kelompok2.hydratrack.auth.AuthRoot
 import com.kelompok2.hydratrack.ui.theme.HydraTrackTheme
 
 class MainActivity : ComponentActivity() {
@@ -52,7 +51,7 @@ class MainActivity : ComponentActivity() {
                 dynamicColor = false
             ) {
 
-                HydraNavGraph(
+                AuthRoot(
                     darkTheme = isDarkTheme,
                     onThemeChange = { selectedTheme ->
 

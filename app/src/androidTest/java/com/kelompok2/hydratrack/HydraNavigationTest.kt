@@ -3,6 +3,8 @@ package com.kelompok2.hydratrack
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -39,11 +41,55 @@ class HydraNavigationTest {
         )
 
         composeTestRule.waitForIdle()
+
+        // Menunggu halaman Welcome atau Dashboard
+        composeTestRule.waitUntil(timeoutMillis = 15000) {
+
+            val welcomeTersedia = composeTestRule
+                .onAllNodesWithText("Lanjutkan sebagai tamu")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+
+            val dashboardTersedia = composeTestRule
+                .onAllNodesWithContentDescription(
+                    "Tambah catatan minum"
+                )
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+
+            welcomeTersedia || dashboardTersedia
+        }
+
+        // Masuk sebagai tamu jika halaman Welcome muncul
+        val tombolGuest = composeTestRule
+            .onAllNodesWithText("Lanjutkan sebagai tamu")
+            .fetchSemanticsNodes()
+
+        if (tombolGuest.isNotEmpty()) {
+
+            composeTestRule
+                .onNodeWithText("Lanjutkan sebagai tamu")
+                .performClick()
+        }
+
+        // Memastikan Dashboard siap sebelum pengujian
+        composeTestRule.waitUntil(timeoutMillis = 15000) {
+
+            composeTestRule
+                .onAllNodesWithContentDescription(
+                    "Tambah catatan minum"
+                )
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        composeTestRule.waitForIdle()
     }
 
     // Menutup Activity setelah setiap pengujian
     @After
     fun tearDown() {
+
         if (::scenario.isInitialized) {
             scenario.close()
         }
