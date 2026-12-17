@@ -63,10 +63,11 @@ Kedua anggota bertanggung jawab memahami dan mampu menjelaskan source code; kema
 | `551b42e` | Sorting riwayat dan pengujian terkait |
 | `0b63dde`, `2218fab`, `b955073` | Test case UAS, catatan penggunaan AI dan changelog |
 | `f5164a1` | Konfirmasi retest 16 skenario inti dan pembaruan catatan AI |
+| (16 Des 2026) | Test case autentikasi TC-17–TC-27 dan pengujian manual Firebase 11/11, pembaruan README, CHANGELOG dan laporan UAS |
 
 ### Integrasi bersama
 
-Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Heka mencatat retest 16/16 pada 16 Desember 2026 untuk commit `ad9360f` (sebelum Firebase). Lucas mencatat 13/13 instrumented test setelah penambahan Firebase, sebelum merge. Build dan task unit test setelah merge berhasil. Verifikasi manual autentikasi dan isolasi akun belum dikonfirmasi; instrumented test tidak diulang setelah merge.
+Lucas mengintegrasikan tampilan dengan state dan fungsi yang disediakan Heka. Pembagian ini tidak menghilangkan kontribusi fondasi Room oleh Lucas maupun kontribusi form dan sorting oleh Heka. Heka mencatat retest 16/16 pada 16 Desember 2026 untuk commit `ad9360f` (sebelum Firebase). Lucas mencatat 13/13 instrumented test setelah penambahan Firebase, sebelum merge. Build dan task unit test setelah merge berhasil. Verifikasi manual autentikasi dan isolasi akun (TC-17–TC-27) dilakukan Heka pada 16 Desember 2026 pada commit `1cb89a9` dan seluruhnya lulus; instrumented test tidak diulang setelah merge.
 
 ### Rekap Git
 

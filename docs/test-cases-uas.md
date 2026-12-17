@@ -83,6 +83,24 @@ Diuji ulang oleh Heka pada **16 Desember 2026** di HP **Xiaomi 2201117PG** mengg
 | TC-15 | Persistensi | ✅ Lulus |
 | TC-16 | Offline | ✅ Lulus |
 
+## Test Case Firebase Authentication (TC-17 sampai TC-27)
+
+Fitur autentikasi ditambahkan setelah merge Firebase ke master (16 Desember 2026). Diuji oleh Heka pada **16 Desember 2026** di HP **Xiaomi 2201117PG** menggunakan commit `1cb89a9` (setelah merge Firebase). Hasil: **11 dari 11 skenario lulus**. Data catatan tetap disimpan di Room pada perangkat; Firebase hanya memverifikasi identitas pengguna. Akun dan mode tamu memakai database Room yang terpisah.
+
+| ID | Skenario | Langkah | Data uji | Hasil yang diharapkan | Hasil aktual |
+| --- | --- | --- | --- | --- | --- |
+| TC-17 | Membuka aplikasi tanpa sesi | Hapus data aplikasi → buka HydraTrack | Belum login | Layar Welcome tampil dengan pilihan Masuk, Daftar, Masuk dengan Google, dan Lanjutkan sebagai tamu || ✅ Lulus |
+| TC-18 | Mode tamu dan CRUD | Lanjutkan sebagai tamu → isi data simulasi → tambah, ubah, hapus | Data simulasi | Dashboard terbuka tanpa login; seluruh CRUD berjalan seperti TC-02–TC-10 || ✅ Lulus |
+| TC-19 | Mode tamu tanpa internet | Nyalakan mode pesawat → masuk sebagai tamu → tambah dan filter catatan | Mode pesawat | Aplikasi berjalan normal tanpa koneksi || ✅ Lulus |
+| TC-20 | Registrasi akun email | Welcome → Daftar → isi email dan kata sandi dua kali → Daftar | Email baru, kata sandi ≥ 6 karakter | Akun terbuat dan pengguna langsung masuk ke Dashboard || ✅ Lulus |
+| TC-21 | Validasi registrasi | Daftar dengan email salah, kata sandi < 6 karakter, konfirmasi berbeda, dan email yang sudah terdaftar | "abc", "123", konfirmasi beda | Pesan "Masukkan email yang valid.", "Kata sandi minimal 6 karakter.", "Konfirmasi kata sandi tidak sama.", atau email sudah terdaftar; tidak crash || ✅ Lulus |
+| TC-22 | Login email | Keluar akun → Masuk dengan email dan kata sandi yang benar; ulangi dengan kata sandi salah | Akun TC-20 | Kata sandi benar masuk ke Dashboard; kata sandi salah menampilkan "Email atau kata sandi tidak sesuai." || ✅ Lulus |
+| TC-23 | Login Google | Welcome → Masuk dengan Google → pilih akun | Akun Google | Berhasil masuk; membatalkan pilihan akun menampilkan "Login Google dibatalkan." || ✅ Lulus |
+| TC-24 | Lupa kata sandi | Masuk → Lupa kata sandi? → isi email → Kirim tautan reset | Email TC-20 | Pesan "Jika akun terdaftar, periksa email untuk tautan reset." dan email reset diterima || ✅ Lulus |
+| TC-25 | Data terpisah per akun | Tambah 1 catatan di akun A → keluar → masuk sebagai tamu, lalu akun B | Akun A, tamu, akun B | Catatan akun A tidak tampil di tamu maupun akun B; kembali ke akun A, catatannya masih ada || ✅ Lulus |
+| TC-26 | Keluar akun dan sesi tersimpan | Tutup paksa aplikasi saat login → buka lagi; lalu Profile → Keluar akun → Keluar | Akun TC-20 | Setelah dibuka ulang tetap login; dialog "Keluar dari sesi?" muncul dan setelah Keluar kembali ke Welcome || ✅ Lulus |
+| TC-27 | Login tanpa internet | Mode pesawat → Masuk dengan email | Akun TC-20 | Pesan "Tidak dapat terhubung. Periksa internet atau gunakan mode tamu."; aplikasi tidak crash || ✅ Lulus |
+
 ## Hasil Pengujian Otomatis Akhir — 15 Desember 2026
 
 Pengujian otomatis akhir dilakukan menggunakan Gradle dan perangkat Vivo I2505 dengan Android 16.

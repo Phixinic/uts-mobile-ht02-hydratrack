@@ -4,6 +4,11 @@ Seluruh catatan perubahan proyek HydraTrack dari versi UTS menuju UAS didokument
 
 ## [v2.0-uas] - Tahap UAS (dalam persiapan rilis)
 
+### Pembaruan 16 Desember 2026
+- Autentikasi Firebase: Email/Password, Google Sign-In, reset kata sandi, Guest Mode lokal, dan database Room terpisah per akun (`d2158e5`, `e0abd04`, merge `8d940e0`) — Lucas.
+- Dokumentasi akhir, slide presentasi, dan ikon launcher baru (`aa77f4d`, `c12db48`, `1cb89a9`) — Lucas.
+- Retest 16 skenario inti 16/16 (`f5164a1`) serta 11 test case autentikasi TC-17–TC-27 dengan hasil 11/11 — Heka.
+
 ### Pembaruan 15 Desember 2026
 - Penyempurnaan layout, spacing, tipografi dan konsistensi Material 3 pada enam file UI (`03ca140`) — Lucas.
 - Delapan screenshot aplikasi dan bukti pengujian (`8d558f1`) — Lucas.

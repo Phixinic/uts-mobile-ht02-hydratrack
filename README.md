@@ -24,7 +24,7 @@ Kesibukan sehari-hari dapat membuat pengguna lupa mencatat konsumsi minuman. Hyd
 | Ringkasan | Progres dan total sederhana | Empat ringkasan utama, grafik, dan progres harian |
 | Tema | Mode terang/gelap | Material 3, Poppins, preferensi tema tersimpan |
 | Autentikasi | Tidak ada | Firebase Email/Password, Google, reset kata sandi dan Guest Mode lokal |
-| Pengujian | 10 skenario UTS | 16 skenario UAS dan pengujian otomatis |
+| Pengujian | 10 skenario UTS | 27 skenario UAS (16 inti + 11 autentikasi) dan pengujian otomatis |
 
 ## Layar dan fitur
 
@@ -41,7 +41,7 @@ Kesibukan sehari-hari dapat membuat pengguna lupa mencatat konsumsi minuman. Hyd
 | Register | Email, kata sandi, konfirmasi kata sandi dan validasi |
 | Forgot Password | Permintaan tautan reset kata sandi melalui email |
 
-Snackbar memberi umpan balik operasi. Data dan ringkasan diperbarui melalui state yang diamati UI. Operasi inti menggunakan Room lokal. Autentikasi akun dan reset kata sandi memerlukan koneksi internet; Guest Mode tidak memerlukan autentikasi server. Sesi akun yang sudah tersimpan dapat membuka data lokal tanpa sinkronisasi cloud; perilaku offline perlu diverifikasi pada perangkat.
+Snackbar memberi umpan balik operasi. Data dan ringkasan diperbarui melalui state yang diamati UI. Operasi inti menggunakan Room lokal. Autentikasi akun dan reset kata sandi memerlukan koneksi internet; Guest Mode tidak memerlukan autentikasi server. Sesi akun yang sudah tersimpan dapat membuka data lokal tanpa sinkronisasi cloud; Guest Mode terverifikasi berjalan dalam mode pesawat (TC-19), dan login tanpa internet menampilkan pesan kesalahan tanpa crash (TC-27).
 
 ## Teknologi dan arsitektur
 
@@ -75,7 +75,7 @@ flowchart LR
 
 ## Autentikasi dan pemisahan data
 
-Firebase menyimpan identitas akun; catatan minuman tidak diunggah ke Firebase. Guest Mode memakai database lokal lama agar catatan sebelumnya tidak dipindahkan atau dihapus. Setiap UID akun Firebase memakai file database lokal berbeda. `AuthRoot` membuat `HydrationViewModel` dan penyimpanan ViewModel terpisah ketika sesi berubah. Logout mengakhiri sesi tanpa menghapus catatan. Login pada HP lain tidak memulihkan catatan dari HP sebelumnya. Hash UID dipakai untuk penamaan file, bukan enkripsi database. Verifikasi isolasi antar-akun masih diperlukan sebelum rilis.
+Firebase menyimpan identitas akun; catatan minuman tidak diunggah ke Firebase. Guest Mode memakai database lokal lama agar catatan sebelumnya tidak dipindahkan atau dihapus. Setiap UID akun Firebase memakai file database lokal berbeda. `AuthRoot` membuat `HydrationViewModel` dan penyimpanan ViewModel terpisah ketika sesi berubah. Logout mengakhiri sesi tanpa menghapus catatan. Login pada HP lain tidak memulihkan catatan dari HP sebelumnya. Hash UID dipakai untuk penamaan file, bukan enkripsi database. Isolasi data antar-akun dan Guest telah diverifikasi secara manual (TC-25).
 
 ## Model data dan validasi
 
@@ -137,8 +137,9 @@ Konfigurasi yang berhasil dibangun: Kotlin 2.2.10, Firebase BoM 34.8.0 (Auth 24.
 | UI navigation test | 6/6 setelah penyesuaian autentikasi (bagian dari 13 instrumented test) | 15 Desember 2026, vivo I2505 (Android 16) |
 | Repository test (Room in-memory) | 6 test lulus menurut catatan Heka; tercakup dalam suite instrumented | 8 Desember 2026, perangkat Xiaomi |
 | Seluruh instrumented test setelah Firebase | 13/13, 0 gagal, 0 dilewati | 15 Desember 2026, vivo I2505 (Android 16) |
+| 11 skenario autentikasi Firebase (TC-17–TC-27) | 11/11 lulus: Welcome, Guest Mode, offline, register, login email/Google, reset, isolasi data akun, logout | 16 Desember 2026, Xiaomi 2201117PG, commit `1cb89a9` |
 
-Hasil 10–11 Desember berasal dari versi sebelum penyempurnaan UI Tahap 2. Sebelum Firebase, total 17 unit test + 13 instrumented test lulus. Setelah Firebase, task build dan unit test sukses (UP-TO-DATE), dan 13 instrumented test dijalankan ulang serta lulus. Enam UI test termasuk dalam 13, bukan tambahan. Setelah merge pada `8d940e0`, build dan task unit test berhasil. Instrumented test tidak diulang setelah merge; pengujian manual autentikasi dan isolasi akun belum dikonfirmasi. Retest Heka pada `ad9360f` tidak mewakili versi setelah Firebase. Screenshot layar tidak membuktikan keberhasilan seluruh proses autentikasi. Lihat [test case UAS](docs/test-cases-uas.md) dan [bukti pengujian](docs/testing/) dan [laporan instrumented setelah Firebase](docs/testing/10_Instrumented_Test_After_Firebase.jpeg). [Test case UTS](docs/test-cases.md) adalah arsip.
+Hasil 10–11 Desember berasal dari versi sebelum penyempurnaan UI Tahap 2. Sebelum Firebase, total 17 unit test + 13 instrumented test lulus. Setelah Firebase, task build dan unit test sukses (UP-TO-DATE), dan 13 instrumented test dijalankan ulang serta lulus. Enam UI test termasuk dalam 13, bukan tambahan. Setelah merge pada `8d940e0`, build dan task unit test berhasil. Instrumented test tidak diulang setelah merge; pengujian manual autentikasi dan isolasi akun (TC-17–TC-27) dilakukan Heka pada 16 Desember 2026 dan seluruhnya lulus. Retest Heka pada `ad9360f` tidak mewakili versi setelah Firebase. Screenshot layar tidak membuktikan keberhasilan seluruh proses autentikasi. Lihat [test case UAS](docs/test-cases-uas.md) dan [bukti pengujian](docs/testing/) dan [laporan instrumented setelah Firebase](docs/testing/10_Instrumented_Test_After_Firebase.jpeg). [Test case UTS](docs/test-cases.md) adalah arsip.
 
 ## Kontribusi dan dokumentasi
 
